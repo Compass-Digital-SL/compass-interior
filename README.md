@@ -37,6 +37,8 @@ npm test          # checks the build in Chrome (run the build first)
 
 Empty contact values show as "To be added". A new project in `projects.ts` gets its own page, card, filter entry and sitemap entry at the next build. Photographs go in `src/assets/photos/` and need a line in `photos.ts`.
 
+After a deployment, `node tests/live.mjs` checks the published site.
+
 To make a drawing from a photograph for the "Form, then finish" slider: `node tools/drawings.mjs <photo name>`.
 
 ## Before this becomes a real studio's website
