@@ -1,0 +1,18 @@
+---
+import type { PhotoName } from '../data/photos';
+import Photo from './Photo.astro';
+interface Props { photo?: PhotoName; href?: string }
+const { photo = 'loft', href = '/contact/#enquiry' } = Astro.props;
+---
+<section class="closing on-dark" aria-labelledby="closing">
+  <Photo name={photo} class="bg" focus="50% 70%" />
+  <div class="wrap text"><h2 id="closing" class="caps d1">Let’s create a space that feels right.</h2><p class="lead">Tell us about your space, your ideas and what you want to achieve.</p><a class="btn" href={href}>Start Your Project</a></div>
+</section>
+<style>
+  .closing { position: relative; display: grid; min-height: min(100svh, 60rem); }
+  .closing > :global(*) { grid-area: 1 / 1; }
+  .closing :global(.bg)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #30251fe0 10%, #30251f8c 55%, #30251f40); }
+  .closing :global(.bg) { position: absolute; inset: 0; }
+  .text { position: relative; align-self: end; padding-block: var(--sec) clamp(3rem, 6vw, 5.5rem); } h2 { max-width: 13ch; } .lead { max-width: 34ch; margin-block: 1.6rem 2.2rem; }
+  @media (max-width: 45rem) { .closing :global(.bg)::after { background: #30251fa6; } }
+</style>

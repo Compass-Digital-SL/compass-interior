@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Plan from '../../components/Plan.astro';
+import Gallery from '../../components/Gallery.astro';
+import ProjectLink from '../../components/ProjectLink.astro';
+import Closing from '../../components/Closing.astro';
+import { bySlug, number, projects, type Project } from '../../data/projects';
+export const getStaticPaths = () => projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+interface Props { p: Project }
+const { p } = Astro.props;
+const wide = p.shape === 'wide';
+const facts = [['Type', p.category], ['Setting', p.setting], ['Spaces', p.size], ['Status', 'Illustrative concept, not built']];
+const related = p.related.map(bySlug).slice(0, 2);
+---
+<Base title={`${p.title}, ${p.category.toLowerCase()} concept`} description={`${p.summary} An illustrative ${p.category.toLowerCase()} design concept with plan, finishes and lighting notes.`} over={wide ? p.tone === 'light' ? 'light' : 'dark' : undefined} share={p.hero} crumbs={[['Portfolio', '/portfolio/'], [p.title, `/portfolio/${p.slug}/`]]}>
+  <article style={`--accent:${p.accent}`}>
+    <header class:list={['open', wide ? 'wide' : 'tall']}>
+      <div class:list={['shot', wide && `t-${p.tone}`]}><Photo name={p.hero} eager sizes={wide ? '100vw' : '(max-width: 60rem) 100vw, 50vw'} focus={p.focus} class="hero" /></div>
+      <div class="wrap title">
+        <span class="tag">Concept {number(p)}</span>
+        <h1>{p.title}</h1>
+        <p class="lead">{p.summary}</p>
+        {!wide && <dl class="facts">{facts.map(([k, v]) => <div><dt class="tag">{k}</dt><dd>{v}</dd></div>)}</dl>}
+      </div>
+      {wide && <dl class="wrap facts row">{facts.map(([k, v]) => <div><dt class="tag">{k}</dt><dd>{v}</dd></div>)}</dl>}
+    </header>
+
+    <section class="wrap sec grid" aria-labelledby="brief">
+      <h2 id="brief" class="k">The brief we set</h2><p class="v big">{p.brief}</p>
+      <h2 class="k gap">Design concept</h2><div class="v gap"><p class="lead">{p.concept[0]}</p><p class="soft">{p.concept[1]}</p></div>
+    </section>
+
+    <section class="on-stone sec" aria-labelledby="plan">
+      <div class="wrap grid plan">
+        <div class="draw"><Plan id={p.plan} /></div>
+        <div class="read"><h2 id="plan">Space planning</h2><p>{p.planning}</p><ol>{p.notes.map((n, i) => <li><span class="dot" aria-hidden="true">{i + 1}</span><span>{n}</span></li>)}</ol><p class="small soft">Schematic plan drawn for this concept. The dotted line shows the main route through the space. It is not a survey of the room in the photographs.</p></div>
+      </div>
+    </section>
+
+    <section class="wrap sec" aria-labelledby="fin">
+      <h2 id="fin">Materials and finishes</h2>
+      <ul class="fin">{p.finishes.map((f) => <li><i style={`background:${f.hex}`} /><span class="tag">{f.code}</span><h3>{f.name}</h3><p class="small soft">{f.where}</p></li>)}</ul>
+      <div class="grid lf"><div><h2>Lighting</h2><p>{p.lighting}</p></div><div><h2>Furniture</h2><p>{p.furniture}</p></div><div><h2>Design scope</h2><ul>{p.scope.map((s) => <li>{s}</li>)}</ul></div></div>
+    </section>
+
+    <section class="wrap" aria-labelledby="gal"><h2 id="gal" class="ghead">The room</h2><Gallery names={p.gallery} lead={p.hero} title={p.title} />
+      <p class="small soft credit">Licensed stock images, chosen to illustrate this concept. The spaces shown were not designed by Compass Interior.</p></section>
+  </article>
+
+  <section class="wrap sec" aria-labelledby="more">
+    <div class="morehead"><h2 id="more" class="caps d1">Related concepts</h2><a class="link" href="/portfolio/">All projects</a></div>
+    <ul class="grid rel">{related.map((r) => <li><ProjectLink project={r} ratio="5 / 4" sizes="(max-width: 45rem) 92vw, 46vw" /></li>)}</ul>
+  </section>
+  <Closing photo={p.slug === 'coast-house' ? 'living-lattice' : 'loft'} />
+</Base>
+<style>
+  h1 { font-size: clamp(2.8rem, 8vw, 8.5rem); }
+  .wide .shot { position: relative; height: min(86svh, 60rem); } .wide .shot :global(.hero) { position: absolute; inset: 0; }
+  .t-light :global(.hero)::after { content: ''; position: absolute; inset: 0 0 auto; height: 11rem; background: linear-gradient(#1a1512b8, transparent); } .t-dark :global(.hero)::after { content: ''; position: absolute; inset: 0 0 auto; height: 9rem; background: linear-gradient(#f8f6f0d9, #f8f6f000); }
+  .wide .title { display: grid; grid-template-columns: 1fr minmax(0, 24rem); gap: .4rem var(--gap); align-items: end; padding-top: clamp(1.5rem, 3vw, 2.5rem); } .wide .title .tag { grid-column: 1 / -1; }
+  .tall { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100svh - var(--head)); } .tall .shot { grid-column: 2; } .tall .shot :global(.hero) { height: 100%; max-height: 72rem; min-height: 100%; } .tall .title { grid-column: 1; grid-row: 1; align-self: end; padding-block: 3rem clamp(2rem, 4vw, 4rem); }
+  .tall h1 { margin-block: .4rem 1.4rem; font-size: clamp(2.8rem, 7vw, 7.5rem); } .tall .lead { max-width: 30ch; }
+  .facts { margin-top: clamp(2rem, 4vw, 3.5rem); } .facts dt { color: var(--ink-2); } .facts dd { margin: 0; } .facts > div { padding-block: .8rem; border-top: 1px solid var(--rule); }
+  .tall .facts > div { display: grid; grid-template-columns: 6rem 1fr; align-items: baseline; } .row { display: grid; grid-template-columns: repeat(4, 1fr); } .row > div { padding-right: 1rem; }
+  h2 { font-size: var(--d2); } .k { grid-column: 1 / 5; } .v { grid-column: 5 / 12; } .big { font: 400 clamp(1.5rem, 2.6vw, 2.5rem)/1.28 var(--serif); max-width: 30em; } .gap { margin-top: clamp(3rem, 6vw, 6rem); } .v .soft { margin-top: 1rem; }
+  .plan { align-items: center; row-gap: 2rem; } .draw { grid-column: 1 / 9; } .read { grid-column: 9 / -1; } .read > * + * { margin-top: 1.1rem; } .read li { display: flex; gap: .9rem; padding-block: .8rem; border-top: 1px solid var(--rule); } .dot { flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--walnut); color: var(--ivory); font-size: .8125rem; font-weight: 600; }
+  .fin { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 2.2rem; } .fin i { display: block; aspect-ratio: 5 / 4; margin-bottom: 1rem; box-shadow: inset 0 0 0 1px #30251f14; } .fin h3 { margin-block: .2rem .3rem; padding-right: 1rem; }
+  .lf { margin-top: clamp(3rem, 6vw, 5rem); row-gap: 2.2rem; } .lf > div { grid-column: span 4; } .lf h2 { font-size: var(--d3); padding-top: 1.2rem; margin-bottom: .7rem; border-top: 3px solid var(--accent); }
+  .ghead { margin-bottom: 2rem; } .credit { margin-top: 1rem; }
+  .morehead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); } .rel { row-gap: 2.5rem; } .rel li { grid-column: span 6; }
+  @media (max-width: 60rem) {
+    .tall { grid-template-columns: 1fr; min-height: 0; } .tall .shot, .tall .title { grid-column: 1; grid-row: auto; } .tall .shot { height: 72svh; } .tall .title { padding-block: 1.5rem 0; } .wide .shot { height: 62svh; } .wide .title { grid-template-columns: 1fr; } .row { grid-template-columns: 1fr 1fr; }
+    .k, .v, .draw, .read, .lf > div { grid-column: 1 / -1; } .v { margin-top: 1rem; } .v.gap { margin-top: 1rem; } .fin { grid-template-columns: 1fr 1fr; row-gap: 1.8rem; }
+  }
+  @media (max-width: 45rem) { .rel li { grid-column: 1 / -1; } }
+</style>

@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProjectLink from '../../components/ProjectLink.astro';
+import Closing from '../../components/Closing.astro';
+import { filters, projects } from '../../data/projects';
+import { spans } from '../../lib/spans';
+const order = ['courtyard-house', 'coast-house', 'walnut-apartment', 'dark-kitchen', 'quiet-bedroom', 'moss-and-glass-office', 'batten-cafe', 'cream-boutique'].map((s) => projects.find((p) => p.slug === s)!);
+const cols = spans(order.map((p) => p.shape));
+const slug = (f: string) => f.toLowerCase();
+---
+<Base title="Portfolio of design concepts" description="Eight illustrative interior concepts for homes, kitchens, bedrooms, offices, cafés and shops, each with a plan, a finishes schedule and the thinking behind it." share="court-living" crumbs={[['Portfolio', '/portfolio/']]}>
+  <PageHead title="Spaces we’ve imagined" lead="Eight illustrative concepts. None has been built for a client. Each shows how we would think through a real room." />
+  <section class="wrap" aria-label="Projects">
+    <div class="bar">
+      <div class="filters" role="group" aria-label="Filter projects by type"><button type="button" data-f="" aria-pressed="true">All projects</button>{filters.map((f) => <button type="button" data-f={slug(f)} aria-pressed="false">{f}</button>)}</div>
+      <p class="small soft" role="status">{projects.length} concepts</p>
+    </div>
+    <ul class="grid works">{order.map((p, i) => <li data-types={p.filters.map(slug).join(' ')} data-shape={p.shape} data-span={cols[i]}><ProjectLink project={p} level="h2" summary eager={i === 0} sizes={`(max-width: 45rem) 92vw, ${cols[i] === 12 ? 92 : cols[i] === 7 ? 54 : 38}vw`} /></li>)}</ul>
+  </section>
+  <Closing photo="window-seat" />
+</Base>
+<style>
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 2rem; padding-block: .8rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); border-block: 1px solid var(--rule); }
+  .filters { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+  .filters button { min-height: 2.75rem; padding: 0; border: 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - .5rem) / 0 1px no-repeat; color: var(--ink-2); font-weight: 500; cursor: pointer; transition: background-size .5s var(--ease), color .3s; }
+  .filters button:hover { color: var(--ink); } .filters button[aria-pressed='true'] { color: var(--ink); background-size: 100% 1px; }
+  .works { row-gap: clamp(2.5rem, 5vw, 5rem); padding-bottom: var(--sec); }
+  li[data-span='12'] { grid-column: span 12; } li[data-span='7'] { grid-column: span 7; } li[data-span='6'] { grid-column: span 6; } li[data-span='5'] { grid-column: span 5; }
+  li[data-span='12'] :global(.frame) { aspect-ratio: 2 / 1; } li[data-span='5'] :global(.frame), li[data-span='6'] :global(.frame) { aspect-ratio: 4 / 5; } li[data-span='7'] :global(.frame) { min-height: 0; aspect-ratio: 7 / 6; }
+  @media (max-width: 45rem) { .works > li { grid-column: 1 / -1; } li[data-shape='wide'] :global(.frame) { aspect-ratio: 4 / 3; } li[data-shape='tall'] :global(.frame) { aspect-ratio: 4 / 5; } }
+  @media (scripting: none) { .bar { display: none; } }
+</style>
+<script>
+  import { spans } from '../../lib/spans';
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filters button')], items = [...document.querySelectorAll<HTMLElement>('.works > li')], status = document.querySelector('.bar [role=status]')!;
+  const apply = (f: string) => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+    const on = items.filter((li) => { li.hidden = !!f && !li.dataset.types!.split(' ').includes(f); return !li.hidden; });
+    spans(on.map((li) => li.dataset.shape as 'wide' | 'tall')).forEach((s, i) => { on[i].dataset.span = String(s); });
+    status.textContent = `${on.length} concept${on.length === 1 ? '' : 's'}`;
+  };
+  const go = (f: string) => {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (document.startViewTransition && !still) document.startViewTransition(() => apply(f)); else apply(f);
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => { const u = new URL(location.href); if (b.dataset.f) u.searchParams.set('type', b.dataset.f); else u.searchParams.delete('type'); history.replaceState(null, '', u); go(b.dataset.f!); }));
+  const start = new URL(location.href).searchParams.get('type') ?? '';
+  if (start && buttons.some((b) => b.dataset.f === start)) apply(start);
+</script>

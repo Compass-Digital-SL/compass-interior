@@ -1,0 +1,9 @@
+---
+interface Props { title: string; lead?: string }
+---
+<div class="wrap grid ph-head"><h1 class="caps">{Astro.props.title}</h1><div class="side">{Astro.props.lead && <p class="lead">{Astro.props.lead}</p>}<slot /></div></div>
+<style>
+  .ph-head { padding-block: clamp(3rem, 7vw, 7rem) clamp(2.5rem, 5vw, 5rem); row-gap: 1.5rem; }
+  h1 { grid-column: 1 / 9; } .side { grid-column: 9 / -1; align-self: end; }
+  @media (max-width: 60rem) { h1, .side { grid-column: 1 / -1; } }
+</style>

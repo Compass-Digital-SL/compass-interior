@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import Plan from '../components/Plan.astro';
+---
+<Base title="Page not found" description="This page could not be found on the Compass Interior site." noindex>
+  <section class="wrap grid sec"><div class="t"><h1 class="caps">No room here</h1><p class="lead">The page you were looking for has moved or was never on the plan.</p><div class="acts"><a class="btn" href="/">Back to the entrance</a><a class="link" href="/portfolio/">Explore our work</a></div></div><div class="p"><Plan id="walnut" stage={1} decorative /></div></section>
+</Base>
+<style>.t { grid-column: 1 / 7; align-self: center; } .t > * + * { margin-top: 1.6rem; } .p { grid-column: 7 / -1; } @media (max-width: 60rem) { .t, .p { grid-column: 1 / -1; } }</style>

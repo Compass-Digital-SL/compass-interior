@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Plan from '../components/Plan.astro';
+import PageHead from '../components/PageHead.astro';
+import Closing from '../components/Closing.astro';
+import { principles, process } from '../data/approach';
+const ratios = ['16 / 10', '3 / 4', '1 / 1', '3 / 4', '4 / 3'];
+---
+<Base title="Design approach" description="Five principles and a five-stage process: how Compass Interior moves from a first conversation to a plan, a finishes schedule and a finished room." share="window-seat" crumbs={[['Design Approach', '/approach/']]}>
+  <PageHead title="Form first, then finish" lead="Get the plan right and a room will take almost any style. Get it wrong and no finish will save it." />
+  <div class="wrap">
+    <ol class="pr">{principles.map((p, i) => (
+      <li class={`grid p${i}`}>
+        <div class="pic"><Photo name={p.photo} ratio={ratios[i]} sizes="(max-width: 60rem) 92vw, 58vw" eager={i === 0} /></div>
+        <div class="txt"><span class="tag">0{i + 1}</span><h2 class="d1">{p.name}</h2><p class="lead">{p.line}</p><p class="soft">{p.text}</p></div>
+      </li>))}</ol>
+  </div>
+  <section class="sec on-stone" aria-labelledby="proc">
+    <div class="wrap">
+      <div class="grid"><h2 id="proc" class="caps d1 h">From first talk to finished room</h2><p class="hp">One apartment, five drawings. Each stage adds a layer and ends with something you can hold on to.</p></div>
+      <ol class="st">{process.map((s, i) => <li class="grid"><div class="pl"><Plan id="walnut" stage={(i + 1) as 1 | 2 | 3 | 4 | 5} decorative /></div><div class="tx"><span class="tag">0{i + 1}</span><h3 class="d2">{s.name}</h3><p>{s.text}</p></div><div class="yo"><p class="tag">You finish with</p><p class="lead">{s.you}</p></div></li>)}</ol>
+    </div>
+  </section>
+  <Closing />
+</Base>
+<style>
+  .pr { display: grid; gap: clamp(4rem, 9vw, 9rem); padding-bottom: var(--sec); } .pr li { align-items: end; row-gap: 1.5rem; }
+  .txt h2 { margin-block: .3rem 1rem; } .txt .soft { margin-top: .9rem; }
+  .p0 .pic { grid-column: 1 / 9; } .p0 .txt { grid-column: 9 / -1; }
+  .p1 .pic { grid-column: 7 / 12; } .p1 .txt { grid-column: 2 / 7; grid-row: 1; padding-right: 2vw; }
+  .p2 .pic { grid-column: 1 / 7; } .p2 .txt { grid-column: 7 / 12; }
+  .p3 .pic { grid-column: 6 / 12; } .p3 .txt { grid-column: 1 / 6; grid-row: 1; padding-right: 2vw; }
+  .p4 .pic { grid-column: 2 / 9; } .p4 .txt { grid-column: 9 / -1; }
+  .h { grid-column: 1 / 9; } .hp { grid-column: 9 / -1; align-self: end; } .grid { row-gap: 1.5rem; }
+  .st { margin-top: clamp(2.5rem, 5vw, 4.5rem); } .st li { align-items: center; padding-block: clamp(1.5rem, 3vw, 2.5rem); border-top: 1px solid var(--rule); } .pl { grid-column: 1 / 6; } .tx { grid-column: 6 / 10; } .yo { grid-column: 10 / -1; } .tx h3 { margin-block: .2rem .7rem; } .yo .lead { font-family: var(--serif); line-height: 1.3; margin-top: .3rem; }
+  @media (max-width: 60rem) { .pr :is(.pic, .txt), .h, .hp { grid-column: 1 / -1 !important; grid-row: auto !important; padding-right: 0 !important; } .pr li .pic :global(.ph) { aspect-ratio: 4 / 3 !important; } .pl { grid-column: 1 / 7; } .tx { grid-column: 7 / -1; } .yo { grid-column: 7 / -1; } }
+  @media (max-width: 45rem) { .pl, .tx, .yo { grid-column: 1 / -1; } }
+</style>

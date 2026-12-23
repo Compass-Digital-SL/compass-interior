@@ -1,0 +1,286 @@
+{
+  "hero": {
+    "photographer": "Daniel Chen",
+    "url": "https://unsplash.com/photos/SoNaNOFT974"
+  },
+  "living-lattice": {
+    "photographer": "Maverick Frame",
+    "url": "https://unsplash.com/photos/Pgd0ed7Dd0s"
+  },
+  "lounge-column": {
+    "photographer": "Maverick Frame",
+    "url": "https://unsplash.com/photos/-l1mdvHjaR4"
+  },
+  "coast-living": {
+    "photographer": "Alef Morais",
+    "url": "https://unsplash.com/photos/rId8UAHhTas"
+  },
+  "coast-chairs": {
+    "photographer": "Alef Morais",
+    "url": "https://unsplash.com/photos/UUVuRCSZg0s"
+  },
+  "coast-table": {
+    "photographer": "Alef Morais",
+    "url": "https://unsplash.com/photos/GBaqGCY2TLI"
+  },
+  "coast-door": {
+    "photographer": "Alef Morais",
+    "url": "https://unsplash.com/photos/KODGEQcBVmw"
+  },
+  "coast-bedroom": {
+    "photographer": "Alef Morais",
+    "url": "https://unsplash.com/photos/YOB91C73ZNw"
+  },
+  "coast-lights": {
+    "photographer": "Alef Morais",
+    "url": "https://unsplash.com/photos/fAG8dTSdqbc"
+  },
+  "coast-veranda": {
+    "photographer": "Alef Morais",
+    "url": "https://unsplash.com/photos/elHV155a3YY"
+  },
+  "walnut-dining": {
+    "photographer": "Prydumano Design",
+    "url": "https://unsplash.com/photos/1Uw-a7Os5rk"
+  },
+  "walnut-living": {
+    "photographer": "Prydumano Design",
+    "url": "https://unsplash.com/photos/VZ2z8ozzy10"
+  },
+  "walnut-open": {
+    "photographer": "Prydumano Design",
+    "url": "https://unsplash.com/photos/vYlmRFIsCIk"
+  },
+  "walnut-kitchen": {
+    "photographer": "Prydumano Design",
+    "url": "https://unsplash.com/photos/t0uOEEuAy1M"
+  },
+  "walnut-counter": {
+    "photographer": "Prydumano Design",
+    "url": "https://unsplash.com/photos/KyWwFZkcaUU"
+  },
+  "walnut-hall": {
+    "photographer": "Prydumano Design",
+    "url": "https://unsplash.com/photos/96ExxLgImlc"
+  },
+  "walnut-sofa": {
+    "photographer": "Prydumano Design",
+    "url": "https://unsplash.com/photos/bf-PEKzhBSA"
+  },
+  "court-living": {
+    "photographer": "Rajith Jayawardana",
+    "url": "https://unsplash.com/photos/4doE-KezRXg"
+  },
+  "court-screen": {
+    "photographer": "Rajith Jayawardana",
+    "url": "https://unsplash.com/photos/91-cEibWbvk"
+  },
+  "court-garden": {
+    "photographer": "Rajith Jayawardana",
+    "url": "https://unsplash.com/photos/yJlnlQ3Qm7k"
+  },
+  "court-stair": {
+    "photographer": "Rajith Jayawardana",
+    "url": "https://unsplash.com/photos/eWf6dPr2cAg"
+  },
+  "dark-island": {
+    "photographer": "krishna kumar c",
+    "url": "https://unsplash.com/photos/a3YrBhQx8H0"
+  },
+  "dark-top": {
+    "photographer": "krishna kumar c",
+    "url": "https://unsplash.com/photos/0mAZ7W9JroQ"
+  },
+  "dark-sink": {
+    "photographer": "krishna kumar c",
+    "url": "https://unsplash.com/photos/RKi6pLKBayg"
+  },
+  "dark-room": {
+    "photographer": "krishna kumar c",
+    "url": "https://unsplash.com/photos/j6MCxix3o2c"
+  },
+  "dark-stone": {
+    "photographer": "krishna kumar c",
+    "url": "https://unsplash.com/photos/t7fHm3-Xrjs"
+  },
+  "bed-front": {
+    "photographer": "Prydumano Design",
+    "url": "https://unsplash.com/photos/0qQYMVH-ePE"
+  },
+  "bed-side": {
+    "photographer": "Prydumano Design",
+    "url": "https://unsplash.com/photos/IM8k51jbqqU"
+  },
+  "bed-dressing": {
+    "photographer": "Prydumano Design",
+    "url": "https://unsplash.com/photos/6DpsNbYFXMw"
+  },
+  "bed-shelf": {
+    "photographer": "Prydumano Design",
+    "url": "https://unsplash.com/photos/uAIpG472hYg"
+  },
+  "bed-art": {
+    "photographer": "Prydumano Design",
+    "url": "https://unsplash.com/photos/IuTPAHuT9Qw"
+  },
+  "office-lounge": {
+    "photographer": "Hammer Group",
+    "url": "https://unsplash.com/photos/wq7ZQgPglOo"
+  },
+  "office-desks": {
+    "photographer": "Hammer Group",
+    "url": "https://unsplash.com/photos/bEBLQQPhqi8"
+  },
+  "office-meeting": {
+    "photographer": "Hammer Group",
+    "url": "https://unsplash.com/photos/fxIcYymZHJg"
+  },
+  "office-board": {
+    "photographer": "Hammer Group",
+    "url": "https://unsplash.com/photos/G7Mg0jgC4Es"
+  },
+  "office-moss": {
+    "photographer": "Hammer Group",
+    "url": "https://unsplash.com/photos/_ruJH-BVPbo"
+  },
+  "cafe-wall": {
+    "photographer": "99.films",
+    "url": "https://unsplash.com/photos/FS89E75gv04"
+  },
+  "cafe-bench": {
+    "photographer": "99.films",
+    "url": "https://unsplash.com/photos/yr9l_xQPDL0"
+  },
+  "shop-rail": {
+    "photographer": "Caroline Badran",
+    "url": "https://unsplash.com/photos/Apw4z0D9xVE"
+  },
+  "shop-shelves": {
+    "photographer": "Caroline Badran",
+    "url": "https://unsplash.com/photos/Q8G9oX_SsEM"
+  },
+  "shop-counter": {
+    "photographer": "Caroline Badran",
+    "url": "https://unsplash.com/photos/wNudbCFp78k"
+  },
+  "reception": {
+    "photographer": "Maverick Frame",
+    "url": "https://unsplash.com/photos/VRoK8MxTlHY"
+  },
+  "plans": {
+    "photographer": "K O",
+    "url": "https://unsplash.com/photos/IzFXEH0jb0w"
+  },
+  "samples": {
+    "photographer": "Declan Sun",
+    "url": "https://unsplash.com/photos/2ZjSja_2EX4"
+  },
+  "empty-room": {
+    "photographer": "Christian Lue",
+    "url": "https://unsplash.com/photos/4YhNRgL59Fc"
+  },
+  "window-seat": {
+    "photographer": "Don Kaveen",
+    "url": "https://unsplash.com/photos/DsH3VOZanYA"
+  },
+  "stair": {
+    "photographer": "Alesia Kazantceva",
+    "url": "https://unsplash.com/photos/0B7ijYKaKcE"
+  },
+  "niche": {
+    "photographer": "mk. s",
+    "url": "https://unsplash.com/photos/ovekwgP3oig"
+  },
+  "palms-chair": {
+    "photographer": "Polina Kuzovkova",
+    "url": "https://unsplash.com/photos/7401sXEEegA"
+  },
+  "knob": {
+    "photographer": "Richard Stachmann",
+    "url": "https://unsplash.com/photos/NL4MTg4U7I4"
+  },
+  "loft": {
+    "photographer": "ULISES RAMIREZ",
+    "url": "https://unsplash.com/photos/tqCfLSHgaIo"
+  },
+  "console": {
+    "photographer": "Don Kaveen",
+    "url": "https://unsplash.com/photos/L-WburRUuPs"
+  },
+  "togo": {
+    "photographer": "Clay Banks",
+    "url": "https://unsplash.com/photos/CCQi3pV95k0"
+  },
+  "mat-timber": {
+    "photographer": "Kika Pardo",
+    "url": "https://unsplash.com/photos/GyclzZ3lBPk"
+  },
+  "mat-stone": {
+    "photographer": "Colin Watts",
+    "url": "https://unsplash.com/photos/y8q16Yzlufc"
+  },
+  "mat-marble": {
+    "photographer": "Akbar Nemati",
+    "url": "https://unsplash.com/photos/nXVXHtJiDnI"
+  },
+  "mat-porcelain": {
+    "photographer": "Sergey Kotenev",
+    "url": "https://unsplash.com/photos/cB9MCmwiaig"
+  },
+  "mat-plaster": {
+    "photographer": "Pipe A.",
+    "url": "https://unsplash.com/photos/vkP8qrPAThU"
+  },
+  "mat-glass": {
+    "photographer": "kimi lee",
+    "url": "https://unsplash.com/photos/mNibaS4OofI"
+  },
+  "mat-metal": {
+    "photographer": "Alexander Kaufmann",
+    "url": "https://unsplash.com/photos/DatwcPZS7Bs"
+  },
+  "mat-fabric": {
+    "photographer": "Kier in Sight Archives",
+    "url": "https://unsplash.com/photos/kwepwyvPWmM"
+  },
+  "mat-paint": {
+    "photographer": "Sergey Kotenev",
+    "url": "https://unsplash.com/photos/lRIvBrnVEwA"
+  },
+  "style-contemporary": {
+    "photographer": "Lumbardh Plluzhina",
+    "url": "https://unsplash.com/photos/7NvBEeHDY7M"
+  },
+  "style-minimalist": {
+    "photographer": "JALG TV Stand",
+    "url": "https://unsplash.com/photos/Cmq9Sy5PW18"
+  },
+  "style-luxury": {
+    "photographer": "Ali Moradi",
+    "url": "https://unsplash.com/photos/nhzhEZvhZ1M"
+  },
+  "style-scandinavian": {
+    "photographer": "Katja Rooke",
+    "url": "https://unsplash.com/photos/77JACslA8G0"
+  },
+  "style-industrial": {
+    "photographer": "Szcze hoo",
+    "url": "https://unsplash.com/photos/wdlFqI0s_Kg"
+  },
+  "style-japandi": {
+    "photographer": "POOJAN THANEKAR",
+    "url": "https://unsplash.com/photos/n_w2qXLkmns"
+  },
+  "style-tropical": {
+    "photographer": "Rosemary Media",
+    "url": "https://unsplash.com/photos/RUAtYIlOBTc"
+  },
+  "style-classic": {
+    "photographer": "Lawrence Chismorie",
+    "url": "https://unsplash.com/photos/o2ZIh9Bqjtc"
+  },
+  "style-transitional": {
+    "photographer": "Clay Banks",
+    "url": "https://unsplash.com/photos/Ie3fp14d_NQ"
+  }
+}

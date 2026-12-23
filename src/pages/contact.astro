@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Contacts from '../components/Contacts.astro';
+import Photo from '../components/Photo.astro';
+import { services } from '../data/services';
+import { styles } from '../data/styles';
+const kinds = ['House', 'Apartment', 'Villa', 'Office', 'Retail', 'Restaurant', 'Hospitality', 'Other'];
+const budgets = ['Under 1 million', '1 to 3 million', '3 to 7 million', '7 to 15 million', 'Over 15 million', 'Not sure yet'];
+const starts = ['As soon as possible', 'Within 3 months', '3 to 6 months', 'Later than 6 months', 'Just exploring'];
+---
+<Base title="Contact and project enquiry" description="Tell Compass Interior about your space, your ideas, your budget in LKR and your timing. The form takes about four minutes." share="reception" crumbs={[['Contact', '/contact/']]}>
+  <PageHead title="Start your project" lead="Tell us what you have, what you want and what worries you. A rough answer is fine everywhere.">
+    <p class="demo"><strong>This form is a demonstration.</strong> It checks your answers and builds a brief you can copy. It does not send anything.</p>
+  </PageHead>
+  <div class="wrap grid body">
+    <form id="enquiry" novalidate>
+      <noscript><p class="demo">This form needs JavaScript, and it is a demonstration that sends nothing. Your answers would not reach anyone.</p></noscript>
+      <div class="errs" data-errors tabindex="-1" hidden><h2 class="d3">Please check these answers</h2><ul></ul></div>
+
+      <fieldset><legend>The project</legend>
+        <div class="f" role="radiogroup" aria-labelledby="l-kind" data-group="kind"><p class="lab" id="l-kind">Project type</p><div class="opts">{kinds.map((k, i) => <label><input type="radio" name="kind" value={k} id={i ? undefined : 'kind'} required />{k}</label>)}</div></div>
+        <div class="f" data-if="Other" hidden><label for="other">What kind of project is it?</label><input id="other" name="other" autocomplete="off" /></div>
+        <div class="two"><div class="f"><label for="property">Property type <span>optional</span></label><select id="property" name="property"><option value="">Choose one</option><option>New build, on paper</option><option>Under construction</option><option>Existing, empty</option><option>Existing, in use</option></select></div>
+        <div class="f"><label for="place">Project location <span>optional</span></label><input id="place" name="place" aria-describedby="place-h" /><p class="hint" id="place-h">Town or district is enough</p></div></div>
+        <div class="f" data-if-property="Existing, in use" hidden><label for="occupied">Will the space stay in use during the work?</label><select id="occupied" name="occupied"><option value="">Choose one</option><option>Yes</option><option>Partly</option><option>No</option></select></div>
+        <div class="two"><div class="f"><label for="area">Approximate floor area <span>optional</span></label><input id="area" name="area" inputmode="numeric" aria-describedby="area-h" /><p class="hint" id="area-h">In square feet. 1 perch is about 272 sq ft</p></div>
+        <div class="f" data-if="House|Apartment|Villa|Hospitality|Other"><label for="rooms">Number of rooms <span>optional</span></label><input id="rooms" name="rooms" inputmode="numeric" aria-describedby="rooms-h" /><p class="hint" id="rooms-h">Only the rooms you want designed</p></div>
+        <div class="f" data-if="Office|Retail|Restaurant" hidden><label for="people">People using the space <span>optional</span></label><input id="people" name="people" inputmode="numeric" aria-describedby="people-h" /><p class="hint" id="people-h">Staff, seats or customers at the busiest time</p></div></div>
+      </fieldset>
+
+      <fieldset><legend>What you need</legend>
+        <div class="f" role="group" aria-labelledby="l-svc"><p class="lab" id="l-svc">Services <span>optional, choose any</span></p><div class="opts">{services.map((s) => <label><input type="checkbox" name="services" value={s.name} data-slug={s.slug} />{s.name}</label>)}<label><input type="checkbox" name="services" value="Not sure yet" />Not sure yet</label></div></div>
+        <div class="f" role="group" aria-labelledby="l-sty"><p class="lab" id="l-sty">Styles you like <span>optional, choose any</span></p><div class="opts">{styles.map((s) => <label><input type="checkbox" name="styles" value={s.name} data-slug={s.id} />{s.name}</label>)}</div><p class="hint">Not sure? <a href="/styles/">See the nine styles</a></p></div>
+        <div class="two"><div class="f"><label for="budget">Estimated budget in LKR <span>optional</span></label><select id="budget" name="budget" aria-describedby="budget-h"><option value="">Choose one</option>{budgets.map((b) => <option>{b}</option>)}</select><p class="hint" id="budget-h">These bands help us listen. They are not our prices</p></div>
+        <div class="f"><label for="start">Desired start <span>optional</span></label><select id="start" name="start"><option value="">Choose one</option>{starts.map((b) => <option>{b}</option>)}</select></div></div>
+        <div class="f"><label for="about">Describe your project</label><textarea id="about" name="about" rows="5" required aria-describedby="about-h"></textarea><p class="hint" id="about-h">What is the space now, and what should it become?</p></div>
+        <div class="f"><label for="extra">Anything else we should know? <span>optional</span></label><textarea id="extra" name="extra" rows="3"></textarea></div>
+      </fieldset>
+
+      <fieldset><legend>About you</legend>
+        <div class="f"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required /></div>
+        <div class="two"><div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="f"><label for="phone">Phone number <span>optional</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div></div>
+      </fieldset>
+      <button class="btn" type="submit" disabled>Review my brief (demo)</button>
+      <p class="small soft">Nothing is stored or sent. Your answers stay in this browser tab.</p>
+    </form>
+    <div class="done" data-done tabindex="-1" hidden>
+      <h2 class="d2">Your brief is ready. It has not been sent.</h2><p>This is a demonstration site, so nobody at the studio has received it. You can copy the text below and keep it.</p>
+      <pre data-brief tabindex="0" aria-label="Your project brief"></pre>
+      <div class="acts"><button type="button" class="btn" data-copy>Copy my brief</button><button type="button" class="link" data-back>Return to my answers</button></div><p role="status" class="small" data-copied></p>
+    </div>
+    <aside><Photo name="reception" ratio="4 / 5" sizes="(max-width: 60rem) 92vw, 30vw" focus="30% 50%" still /><h2 class="d3">Contact</h2><Contacts /><h2 class="d3">Useful to have</h2><ul class="soft"><li>A floor plan, or rough measurements</li><li>Photographs of the space in daylight</li><li>A list of what must stay</li></ul></aside>
+  </div>
+</Base>
+<style>
+  .demo { margin-top: 1.4rem; padding: 1rem 1.2rem; background: var(--limestone); }
+  .body { padding-bottom: var(--sec); row-gap: 4rem; } form, .done { grid-column: 1 / 9; } aside { grid-column: 9 / -1; padding-left: 2vw; } aside h2 { margin-block: 1.8rem .6rem; } aside li { padding-block: .3rem; }
+  fieldset { border: 0; border-top: 1px solid var(--walnut); padding: 1.4rem 0 3rem; min-width: 0; } legend { float: left; width: 100%; font: 400 var(--d2)/1.1 var(--serif); margin-bottom: 1.8rem; } legend + * { clear: both; }
+  .f { margin-bottom: 1.7rem; min-width: 0; } .f > label, .lab { display: block; margin-bottom: .45rem; font-weight: 500; } .f span { font-weight: 400; font-size: .9rem; color: var(--ink-2); } .hint { margin-top: .4rem; font-size: .875rem; line-height: 1.45; color: var(--ink-2); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gap); }
+  input:not([type='radio'], [type='checkbox']), select, textarea { width: 100%; min-height: 3.1rem; padding: .7rem .9rem; border: 1px solid #8d7f73; border-radius: 0; background-color: #fffefb; } textarea { resize: vertical; display: block; }
+  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--walnut) 50%), linear-gradient(-45deg, transparent 50%, var(--walnut) 50%); background-size: .4rem .4rem; background-position: right 1.25rem center, right .88rem center; background-repeat: no-repeat; padding-right: 2.5rem; }
+  :is(input, select, textarea):focus-visible { outline-offset: 0; }
+  .opts { display: flex; flex-wrap: wrap; gap: .5rem; } .opts label { display: flex; align-items: center; min-height: 2.75rem; padding: .4rem 1rem; border: 1px solid #8d7f73; background: #fffefb; cursor: pointer; line-height: 1.25; transition: background .2s, color .2s; position: relative; } .opts input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .opts label:hover { border-color: var(--walnut); } .opts label:has(:checked) { background: var(--walnut); border-color: var(--walnut); color: var(--ivory); } .opts label:has(:focus-visible) { outline: 2px solid var(--walnut); outline-offset: 2px; }
+  [aria-invalid='true'], [data-bad] .opts label { border-color: #9c2f1f !important; } form :global(.err) { margin-top: .45rem; color: #8f2a1b; font-size: .9375rem; font-weight: 500; }
+  .errs { padding: 1.3rem 1.5rem; margin-bottom: 2rem; border: 1px solid #9c2f1f; background: #fffefb; } .errs ul { margin-top: .6rem; } .errs :global(a) { display: inline-block; padding-block: .25rem; }
+  form > .btn { margin-bottom: 1rem; } .btn:disabled { opacity: .55; cursor: not-allowed; }
+  .done p { margin-top: 1rem; } pre { margin-block: 1.8rem; padding: 1.5rem; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--limestone); font: 400 1rem/1.6 var(--sans); }
+  @media (max-width: 60rem) { form, .done, aside { grid-column: 1 / -1; padding-left: 0; } aside :global(.ph) { aspect-ratio: 16 / 9 !important; } } @media (max-width: 35rem) { .two { grid-template-columns: 1fr; } }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#enquiry')!, box = form.querySelector<HTMLElement>('[data-errors]')!, done = document.querySelector<HTMLElement>('[data-done]')!;
+  const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement, kind = () => (new FormData(form).get('kind') ?? '') as string;
+  const query = new URLSearchParams(location.search);
+  form.querySelector<HTMLButtonElement>('[type=submit]')!.disabled = false;
+
+  // Answers carried over from a service page or the styles page. Matched against known options only.
+  let liked = query.get('styles') ?? ''; try { liked ||= sessionStorage.getItem('styles') ?? ''; } catch { /* storage is optional */ }
+  form.querySelectorAll<HTMLInputElement>('[name=styles]').forEach((i) => { if (liked.split(',').includes(i.dataset.slug!)) i.checked = true; });
+  form.querySelectorAll<HTMLInputElement>('[name=services]').forEach((i) => { if (i.dataset.slug && i.dataset.slug === query.get('service')) i.checked = true; });
+
+  const conditions = () => {
+    const k = kind();
+    form.querySelectorAll<HTMLElement>('[data-if]').forEach((e) => { const list = e.dataset.if!.split('|'); e.hidden = k ? !list.includes(k) : list[0] !== 'House'; });
+    form.querySelectorAll<HTMLElement>('[data-if-property]').forEach((e) => { e.hidden = field('property').value !== e.dataset.ifProperty; });
+  };
+  form.addEventListener('change', conditions); conditions();
+
+  const count = (v: string) => !v || /^\d[\d,]*$/.test(v);
+  const rules: [string, () => string | false][] = [
+    ['kind', () => !kind() && 'Choose a project type'],
+    ['other', () => kind() === 'Other' && !field('other').value.trim() && 'Say what kind of project it is'],
+    ['area', () => !count(field('area').value.trim()) && 'Enter the floor area as a number, for example 1200'],
+    ['rooms', () => !field('rooms').closest<HTMLElement>('.f')!.hidden && !count(field('rooms').value.trim()) && 'Enter the number of rooms as a number'],
+    ['people', () => !field('people').closest<HTMLElement>('.f')!.hidden && !count(field('people').value.trim()) && 'Enter the number of people as a number'],
+    ['about', () => !field('about').value.trim() && 'Describe your project in a sentence or two'],
+    ['name', () => !field('name').value.trim() && 'Enter your full name'],
+    ['email', () => { const e = field('email'); return !e.value.trim() ? 'Enter your email address' : !e.validity.valid || !/\.[^.\s]{2,}$/.test(e.value.trim()) ? 'Enter an email address like name@example.com' : false; }],
+    ['phone', () => { const v = field('phone').value.trim(); return !!v && !/^\+?[\d\s()-]{7,20}$/.test(v) && 'Enter a phone number using digits, for example 077 000 0000'; }],
+  ];
+  const mark = (n: string, msg: string | false) => {
+    const el = document.getElementById(n)!, wrap = el.closest<HTMLElement>('.f')!; wrap.querySelector('.err')?.remove();
+    const group = wrap.getAttribute('role') === 'radiogroup', target = group ? wrap : el, ids = (target.getAttribute('aria-describedby') ?? '').split(' ').filter((x) => x && x !== `${n}-e`);
+    wrap.toggleAttribute('data-bad', !!msg); if (msg) target.setAttribute('aria-invalid', 'true'); else target.removeAttribute('aria-invalid');
+    if (msg) { const p = document.createElement('p'); p.className = 'err'; p.id = `${n}-e`; p.textContent = msg; wrap.append(p); ids.push(p.id); }
+    if (ids.length) target.setAttribute('aria-describedby', ids.join(' ')); else target.removeAttribute('aria-describedby');
+  };
+  const recheck = (e: Event) => { const n = (e.target as HTMLInputElement).name, r = rules.find(([x]) => x === n); if (r && document.getElementById(`${n}-e`)) mark(n, r[1]()); };
+  form.addEventListener('input', recheck); form.addEventListener('change', recheck);
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const bad = rules.map(([n, f]) => { const m = f(); mark(n, m); return [n, m] as const; }).filter(([, m]) => m);
+    box.hidden = !bad.length;
+    if (bad.length) {
+      box.querySelector('ul')!.replaceChildren(...bad.map(([n, m]) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = `#${n}`; a.textContent = m as string; a.addEventListener('click', (ev) => { ev.preventDefault(); document.getElementById(n)!.focus(); }); li.append(a); return li; }));
+      box.focus(); return;
+    }
+    const d = new FormData(form), vis = (n: string) => (field(n).closest<HTMLElement>('.f')!.hidden ? '' : String(d.get(n) ?? '').trim());
+    const rows: [string, string][] = [
+      ['Project type', kind() === 'Other' ? vis('other') : kind()], ['Property', vis('property')], ['In use during work', vis('occupied')], ['Location', vis('place')], ['Floor area', vis('area') && `${vis('area')} sq ft`], ['Rooms', vis('rooms')], ['People using the space', vis('people')],
+      ['Services', d.getAll('services').join(', ')], ['Styles', d.getAll('styles').join(', ')], ['Budget', vis('budget') && (vis('budget') === 'Not sure yet' ? 'Not sure yet' : `LKR, ${vis('budget').toLowerCase()}`)], ['Start', vis('start')], ['Project', vis('about')], ['Also', vis('extra')], ['Name', vis('name')], ['Email', vis('email')], ['Phone', vis('phone')],
+    ];
+    done.querySelector('[data-brief]')!.textContent = rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n');
+    form.hidden = true; done.hidden = false; done.focus();
+  });
+  done.querySelector('[data-back]')!.addEventListener('click', () => { done.hidden = true; form.hidden = false; form.querySelector<HTMLElement>('#kind')!.focus(); });
+  done.querySelector('[data-copy]')!.addEventListener('click', async () => {
+    const s = done.querySelector('[data-copied]')!, brief = done.querySelector('[data-brief]')!;
+    try { await navigator.clipboard.writeText(brief.textContent ?? ''); s.textContent = 'Copied to your clipboard.'; } catch { getSelection()?.selectAllChildren(brief); s.textContent = 'Copying was blocked. The text is selected, so you can copy it yourself.'; }
+  });
+</script>

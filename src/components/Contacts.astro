@@ -1,0 +1,16 @@
+---
+import { site } from '../data/site';
+const rows = [
+  ['Email', site.email, site.email && `mailto:${site.email}`],
+  ['Phone', site.phone, site.phone && `tel:${site.phone.replace(/\s/g, '')}`],
+  ['WhatsApp', site.whatsapp, site.whatsapp && `https://wa.me/${site.whatsapp.replace(/\D/g, '')}`],
+  ['Address', site.address, null],
+  ...site.social.map((s) => [s.name, s.url && 'Profile', s.url]),
+];
+---
+<dl class="contacts">{rows.map(([label, value, href]) => <div><dt>{label}</dt><dd>{value ? (href ? <a href={href}>{value}</a> : value) : 'To be added'}</dd></div>)}</dl>
+<style>
+  .contacts { font-size: .9375rem; line-height: 1.4; }
+  .contacts div { display: flex; flex-wrap: wrap; gap: 0 .6rem; padding-block: .3rem; }
+  dt { min-width: 5.2rem; } dd { margin: 0; color: var(--ink-2); }
+</style>

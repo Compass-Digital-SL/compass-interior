@@ -1,0 +1,58 @@
+---
+import { nav, site } from '../data/site';
+import Mark from './Mark.astro';
+interface Props { over?: 'light' | 'dark' }
+const { over } = Astro.props;            // set when the header sits on a photograph: colour of the header text
+const path = Astro.url.pathname;
+const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href)) ? (path === href ? 'page' : 'true') : undefined;
+---
+<header class:list={['head', over && `over ${over}`]}>
+  <a class="logo" href="/" aria-label={`${site.name}, home`}><Mark /><span>{site.name}</span></a>
+  <nav class="links" aria-label="Main">
+    <ul>{nav.map(([name, href]) => <li><a href={href} aria-current={current(href)}>{name}</a></li>)}</ul>
+  </nav>
+  <a class="cta" href="/contact/#enquiry">Start a Project</a>
+  <button class="burger" type="button" aria-haspopup="dialog">Menu</button>
+</header>
+<dialog id="menu" aria-label="Menu">
+  <div class="top"><span class="logo"><Mark /><span>{site.name}</span></span><button type="button" data-close>Close</button></div>
+  <nav aria-label="Menu"><ul>{nav.map(([name, href]) => <li><a href={href} aria-current={current(href)}>{name}</a></li>)}</ul></nav>
+  <a class="btn pale" href="/contact/#enquiry">Start a Project</a>
+</dialog>
+
+<style>
+  .head { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 2rem; height: var(--head); padding-inline: var(--gut); background: var(--ivory); color: var(--walnut); transition: background .4s, color .4s; }
+  .head.over { margin-bottom: calc(var(--head) * -1); }
+  .head.over:not([data-solid]) { background: transparent; }
+  .head.over.light:not([data-solid]) { color: var(--ivory); --focus: var(--ivory); }
+  .logo { display: flex; align-items: center; gap: .7rem; margin-right: auto; font: 400 1.3rem/1 var(--serif); text-decoration: none; white-space: nowrap; }
+  .links ul { display: flex; gap: clamp(1rem, 2vw, 2rem); }
+  .links a, .cta { font-size: .9375rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .links a { padding-block: .6rem; background: linear-gradient(currentColor, currentColor) 0 calc(100% - .35rem) / 0 1px no-repeat; transition: background-size .5s var(--ease); }
+  .links a:hover, .links a[aria-current] { background-size: 100% 1px; }
+  .cta { display: grid; place-items: center; min-height: 2.75rem; padding-inline: 1.25rem; border: 1px solid; transition: background .3s, color .3s; }
+  .cta:hover { background: var(--walnut); color: var(--ivory); border-color: var(--walnut); }
+  .burger, [data-close] { display: none; min-width: 2.75rem; min-height: 2.75rem; padding: 0; background: none; border: 0; font-weight: 500; cursor: pointer; }
+  dialog { position: fixed; inset: 0; width: 100%; height: 100dvh; padding: 0 var(--gut) 2rem; background: var(--walnut); color: var(--ivory); --focus: var(--ivory); overflow-y: auto; }
+  dialog[open] { display: flex; flex-direction: column; }
+  dialog .top { display: flex; align-items: center; min-height: var(--head); }
+  dialog [data-close] { display: block; }
+  dialog nav { margin-block: auto; padding-block: 1.5rem; }
+  dialog nav a { display: block; padding-block: .55rem; font: 400 clamp(1.9rem, 9vw, 2.75rem)/1.15 var(--serif); text-decoration: none; }
+  dialog nav a[aria-current] { color: var(--stone); }
+  @media (prefers-reduced-motion: no-preference) { dialog[open] nav li { animation: in .6s var(--ease) both; animation-delay: calc(sibling-index() * 40ms); } @keyframes in { from { opacity: 0; translate: 0 1rem; } } }
+  @media (max-width: 65rem) { .cta { display: none; } }
+  @media (max-width: 65rem) and (scripting: enabled) { .links { display: none; } .burger { display: block; } }
+  @media (max-width: 65rem) and (scripting: none) { .head { height: auto; flex-wrap: wrap; padding-block: 1rem; } .links ul { flex-wrap: wrap; } }
+</style>
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('#menu')!, head = document.querySelector<HTMLElement>('.head')!;
+  head.querySelector('.burger')!.addEventListener('click', () => menu.showModal());
+  menu.querySelector('[data-close]')!.addEventListener('click', () => menu.close());
+  menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) menu.close(); });
+  matchMedia('(min-width: 65.01rem)').addEventListener('change', (e) => { if (e.matches && menu.open) menu.close(); });
+  if (head.classList.contains('over')) {
+    const set = () => head.toggleAttribute('data-solid', scrollY > 40);
+    addEventListener('scroll', set, { passive: true }); set();
+  }
+</script>

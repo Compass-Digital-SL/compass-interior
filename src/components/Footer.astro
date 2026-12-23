@@ -1,0 +1,33 @@
+---
+import { services } from '../data/services';
+import { projects } from '../data/projects';
+import { site } from '../data/site';
+import Mark from './Mark.astro';
+import Contacts from './Contacts.astro';
+---
+<footer class="foot on-dark wrap">
+  <div class="grid">
+    <div class="brand"><p class="name"><Mark />{site.name}</p><p class="soft">Interior design for homes and workplaces in {site.region}. Considered layouts, honest materials and rooms that work.</p></div>
+    <nav aria-labelledby="f-s"><h2 id="f-s">Services</h2><ul>{services.map((s) => <li><a href={`/services/#${s.slug}`}>{s.name}</a></li>)}</ul></nav>
+    <nav aria-labelledby="f-p"><h2 id="f-p">Portfolio</h2><ul>{projects.slice(0, 5).map((p) => <li><a href={`/portfolio/${p.slug}/`}>{p.title}</a></li>)}<li><a href="/portfolio/">All projects</a></li></ul></nav>
+    <nav aria-labelledby="f-a"><h2 id="f-a">Studio</h2><ul><li><a href="/about/">About</a></li><li><a href="/approach/">Design Approach</a></li><li><a href="/styles/">Styles</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+    <div class="contact"><h2>Contact</h2><Contacts /></div>
+  </div>
+  <p class="note small soft">Compass Interior is a portfolio showcase by Compass Digital. Projects are illustrative concepts, shown with licensed stock photographs and renders.</p>
+  <div class="base small"><p>© 2026 {site.name}</p><ul><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms and Conditions</a></li></ul></div>
+</footer>
+<style>
+  .foot { padding-block: clamp(4rem, 7vw, 6.5rem) 2rem; }
+  .grid { row-gap: 3rem; }
+  .brand { grid-column: 1 / 5; } .brand p + p { margin-top: 1.2rem; max-width: 34ch; }
+  .name { display: flex; align-items: center; gap: .8rem; font: 400 1.9rem/1 var(--serif); }
+  nav, .contact { grid-column: span 2; }
+  h2 { font: 600 .9375rem/1.4 var(--sans); letter-spacing: 0; margin-bottom: .8rem; }
+  li a { display: inline-block; padding-block: .3rem; text-decoration: none; color: var(--ink-2); font-size: .9375rem; line-height: 1.4; }
+  li a:hover { color: var(--ivory); text-decoration: underline; text-underline-offset: .3em; }
+  .note { max-width: none; margin-top: clamp(3rem, 6vw, 5rem); }
+  .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+  .base ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; } .base p { padding-block: .3rem; }
+  @media (max-width: 65rem) { .brand { grid-column: 1 / -1; } nav, .contact { grid-column: span 3; } }
+  @media (max-width: 45rem) { nav, .contact { grid-column: span 6; } .contact { grid-column: 1 / -1; } }
+</style>

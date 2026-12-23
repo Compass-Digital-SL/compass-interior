@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import PageHead from '../components/PageHead.astro';
+import { styles } from '../data/styles';
+---
+<Base title="Explore interior styles" description="Nine interior styles, from tropical modern to transitional: how each one looks, what it is made of, and a way to add your favourites to an enquiry." share="style-tropical" crumbs={[['Styles', '/styles/']]}>
+  <PageHead title="Find your direction" lead="Mark the styles that feel right. It helps us understand your taste. The design itself still comes from your space and your brief." />
+  <ul class="wrap grid all">{styles.map((s, i) => (
+    <li id={s.id}>
+      <Photo name={s.photo} ratio="4 / 3" sizes="(max-width: 45rem) 92vw, (max-width: 60rem) 46vw, 30vw" max={1600} eager={i < 3} still />
+      <h2 class="d2">{s.name}</h2><p>{s.look}</p><p class="small soft">{s.made}</p>
+      <button type="button" class="like" data-id={s.id} aria-pressed="false"><span class="box" aria-hidden="true"></span><span>I like this<span class="sr"> style: {s.name}</span></span></button>
+    </li>))}</ul>
+  <div class="tray on-dark" hidden><div class="wrap"><p role="status"></p><div class="acts"><button type="button" class="link" data-clear>Clear</button><a class="btn" href="/contact/#enquiry">Add to my enquiry</a></div></div></div>
+</Base>
+<style>
+  .all { row-gap: clamp(2.5rem, 5vw, 5rem); padding-bottom: calc(var(--sec) + 4rem); } li { grid-column: span 4; display: flex; flex-direction: column; align-items: flex-start; } li :global(.ph) { width: 100%; }
+  h2 { margin-block: 1.1rem .5rem; font-size: clamp(1.6rem, 2.4vw, 2.3rem); } .small { margin-top: .5rem; }
+  .like { display: inline-flex; align-items: center; gap: .8rem; min-height: 2.75rem; margin-top: .7rem; padding: 0; border: 0; background: none; font-weight: 500; cursor: pointer; } .box { width: 1.4rem; height: 1.4rem; border: 1px solid var(--walnut); transition: box-shadow .25s var(--ease); } .like:hover .box { box-shadow: inset 0 0 0 .2rem var(--ivory), inset 0 0 0 2rem var(--stone); } .like[aria-pressed='true'] .box { box-shadow: inset 0 0 0 .2rem var(--ivory), inset 0 0 0 2rem var(--walnut); }
+  .tray { position: sticky; bottom: 0; z-index: 10; } .tray .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 2rem; padding-block: .9rem; }
+  @media (max-width: 60rem) { li { grid-column: span 6; } } @media (max-width: 45rem) { li { grid-column: 1 / -1; } }
+  @media (scripting: none) { .like { display: none; } }
+</style>
+<script>
+  const likes = [...document.querySelectorAll<HTMLButtonElement>('.like')], tray = document.querySelector<HTMLElement>('.tray')!, go = tray.querySelector<HTMLAnchorElement>('.btn')!;
+  const chosen = () => likes.filter((b) => b.getAttribute('aria-pressed') === 'true');
+  const draw = () => {
+    const on = chosen(), ids = on.map((b) => b.dataset.id).join(',');
+    tray.hidden = !on.length; tray.querySelector('[role=status]')!.textContent = on.length ? `${on.length} style${on.length === 1 ? '' : 's'} marked: ${on.map((b) => b.closest('li')!.querySelector('h2')!.textContent).join(', ')}` : '';
+    go.href = `/contact/${ids ? `?styles=${ids}` : ''}#enquiry`;
+    try { sessionStorage.setItem('styles', ids); } catch { /* storage is optional */ }
+  };
+  let saved: string[] = []; try { saved = (sessionStorage.getItem('styles') ?? '').split(','); } catch { /* storage is optional */ }
+  likes.forEach((b) => { b.setAttribute('aria-pressed', String(saved.includes(b.dataset.id!))); b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); draw(); }); });
+  tray.querySelector('[data-clear]')!.addEventListener('click', () => { likes.forEach((b) => b.setAttribute('aria-pressed', 'false')); draw(); likes[0].focus(); });
+  draw();
+</script>

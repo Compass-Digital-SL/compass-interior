@@ -1,0 +1,211 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import ProjectLink from '../components/ProjectLink.astro';
+import Swatches from '../components/Swatches.astro';
+import Plan from '../components/Plan.astro';
+import Compare from '../components/Compare.astro';
+import Board from '../components/Board.astro';
+import Faq from '../components/Faq.astro';
+import Closing from '../components/Closing.astro';
+import { drawing, widthsFor } from '../lib/images';
+import { site } from '../data/site';
+import { services } from '../data/services';
+import { bySlug, number } from '../data/projects';
+import { principles, process } from '../data/approach';
+import { styles } from '../data/styles';
+import { alt } from '../lib/images';
+const d = drawing('hero'), P = Object.fromEntries(['courtyard-house', 'walnut-apartment', 'dark-kitchen', 'moss-and-glass-office', 'batten-cafe', 'coast-house', 'quiet-bedroom'].map((s) => [s, bySlug(s)]));
+const court = P['courtyard-house'], office = P['moss-and-glass-office'], cafe = P['batten-cafe'];
+const [res, com, ...rest] = services;
+const decisions = [
+  ['A screen, not a wall', 'The lattice divides the room and still lets air and light cross it.', 45, 50],
+  ['Seats kept low', 'Nothing blocks the garden, so the room feels as wide as the plot.', 29, 76],
+  ['Shade overhead', 'A dark thatched ceiling cools the room to the eye as well as the skin.', 72, 12],
+] as const;
+---
+<Base title="Compass Interior | Interior design for homes and workplaces in Sri Lanka" description={site.description}>
+  <section class="hero" aria-labelledby="h">
+    <div class="art">
+      <Photo name="hero" eager sizes="(max-width: 60rem) 100vw, 100vw" focus="72% 50%" class="fill" />
+      <div class="paper" aria-hidden="true"><Image src={d} alt="" widths={widthsFor(d)} sizes="100vw" quality={70} loading="eager" /></div>
+    </div>
+    <div class="say wrap">
+      <h1 id="h" class="caps"><span>Spaces that</span> <span>feel as good</span> <span>as they look.</span></h1>
+      <p class="lead">We bring together design, materials and functionality to create interiors that feel personal, purposeful and timeless.</p>
+      <div class="acts"><a class="btn" href="/contact/#enquiry">Start Your Project</a><a class="link" href="/portfolio/">Explore Our Work</a></div>
+    </div>
+  </section>
+
+  <section class="sec intro" aria-labelledby="intro">
+    <div class="wrap grid">
+      <h2 id="intro" class="caps d1">Designing beyond appearances.</h2>
+      <div class="words">
+        <p class="lead">A good room starts with people. How you cook, where you drop your keys, who needs quiet and when. We design around those answers, then make them beautiful.</p>
+        <p class="soft">That means layouts that leave space to move, light placed where you use it, and materials picked for how they wear as well as how they look. Style comes out of the brief. It never replaces it.</p>
+        <a class="link" href="/about/">About the studio</a>
+      </div>
+    </div>
+    <figure class="noted">
+      <div class="pic"><Photo name="living-lattice" ratio="16 / 9" sizes="100vw" />{decisions.map(([, , x, y], i) => <span class="pin" style={`left:${x}%;top:${y}%`} aria-hidden="true">{i + 1}</span>)}</div>
+      <figcaption class="wrap"><ol>{decisions.map(([t, s], i) => <li><span class="pin" aria-hidden="true">{i + 1}</span><div><h3>{t}</h3><p class="small soft">{s}</p></div></li>)}</ol></figcaption>
+    </figure>
+  </section>
+
+  <section class="sec on-stone" aria-labelledby="services">
+    <div class="wrap">
+      <h2 id="services" class="caps d1">What we design</h2>
+      <div class="grid pair">
+        {[res, com].map((s) => <a class="svc" href={`/services/#${s.slug}`}><Photo name={s.photo} ratio="4 / 5" sizes="(max-width: 45rem) 92vw, 46vw" focus={s.slug === 'residential' ? '52% 50%' : '30% 50%'} /><h3 class="d2">{s.name}</h3><p class="soft">{s.short}</p></a>)}
+      </div>
+      <ul class="rows">
+        {rest.map((s) => <li><a href={`/services/#${s.slug}`}><Photo name={s.photo} ratio="4 / 3" sizes="(max-width: 45rem) 30vw, 14vw" max={800} still /><h3 class="d2">{s.name}</h3><p class="soft">{s.short}</p></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="folio" aria-labelledby="work">
+    <div class="wrap grid sec head2">
+      <h2 id="work" class="caps d1">Spaces we’ve imagined.</h2>
+      <div class="words"><p>These are design concepts, not completed commissions. Each begins with a brief we set ourselves and ends with a plan, a finishes schedule and a point of view.</p><a class="link" href="/portfolio/">See all eight concepts</a></div>
+    </div>
+    <a class="full" href="/portfolio/courtyard-house/">
+      <Photo name="court-living" sizes="100vw" ratio="16 / 8" />
+      <div class="wrap strip"><span class="tag">{number(court)}</span><h3 class="d2">{court.title}</h3><p>{court.summary}</p><Swatches colours={court.finishes.map((f) => f.hex)} /></div>
+    </a>
+    <div class="wrap grid two">
+      <div class="a rise"><ProjectLink project={P['coast-house']} ratio="4 / 5" sizes="(max-width: 45rem) 92vw, 38vw" summary /></div>
+      <div class="b rise"><ProjectLink project={P['walnut-apartment']} ratio="7 / 6" sizes="(max-width: 45rem) 92vw, 54vw" summary /></div>
+    </div>
+    <a class="cafe on-dark" href="/portfolio/batten-cafe/">
+      <Photo name="cafe-wall" sizes="(max-width: 60rem) 100vw, 66vw" class="wall" />
+      <div class="txt"><span class="tag">{number(cafe)}</span><h3 class="d1">{cafe.title}</h3><p class="lead">{cafe.summary}</p><span class="link">View the concept</span></div>
+    </a>
+    <div class="wrap grid tech">
+      <a class="big" href="/portfolio/moss-and-glass-office/"><Photo name="office-moss" ratio="3 / 2" sizes="(max-width: 60rem) 92vw, 62vw" /></a>
+      <div class="det">
+        <Plan id="office" />
+        <a class="name" href="/portfolio/moss-and-glass-office/"><span class="tag">{number(office)}</span><h3 class="d2">{office.title}</h3></a>
+        <p class="soft">{office.summary}</p>
+        <ul class="fin">{office.finishes.map((f) => <li><i style={`background:${f.hex}`} /><span class="tag">{f.code}</span><span class="small">{f.name}</span></li>)}</ul>
+      </div>
+    </div>
+    <div class="wrap grid two flip">
+      <div class="b rise"><ProjectLink project={P['dark-kitchen']} ratio="7 / 6" sizes="(max-width: 45rem) 92vw, 54vw" summary /></div>
+      <div class="a rise"><ProjectLink project={P['quiet-bedroom']} ratio="4 / 5" sizes="(max-width: 45rem) 92vw, 38vw" summary /></div>
+    </div>
+  </section>
+
+  <section class="sec on-stone" aria-labelledby="ff">
+    <div class="wrap">
+      <div class="grid head2"><h2 id="ff" class="caps d1">Form, then finish.</h2><p class="words">Every room is a drawing before it is a place. Drag across to see one become the other. The drawings here were made from the photographs to illustrate the idea. They are not records of finished projects.</p></div>
+      <Compare rooms={[
+        { name: 'walnut-living', title: 'Walnut Apartment', text: 'On paper: one long seat facing in. In the room: olive velvet against a ribbed wall.', href: '/portfolio/walnut-apartment/' },
+        { name: 'court-living', title: 'Courtyard House', text: 'On paper: a grid that is both shelf and screen. In the room: red timber and daylight.', href: '/portfolio/courtyard-house/' },
+        { name: 'dark-room', title: 'Dark Kitchen', text: 'On paper: an island, a recess and a clear aisle. In the room: black stone set in oak.', href: '/portfolio/dark-kitchen/' },
+      ]} />
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="think">
+    <div class="wrap grid think">
+      <div class="pic2"><Photo name="stair" ratio="3 / 4" sizes="(max-width: 60rem) 92vw, 40vw" /></div>
+      <div class="list">
+        <h2 id="think" class="caps d1">Five things we look at</h2>
+        <ol>{principles.map((p, i) => <li><span class="tag">0{i + 1}</span><h3 class="d2">{p.name}</h3><p class="soft">{p.line}</p></li>)}</ol>
+        <a class="link" href="/approach/">Read the design approach</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec on-stone" aria-labelledby="mat">
+    <div class="wrap"><div class="grid head2"><h2 id="mat" class="caps d1">Materials, up close</h2><p class="words">Pick a sample to see where we would use it, and where we would think twice.</p></div><Board /></div>
+  </section>
+
+  <section class="sec" aria-labelledby="proc">
+    <div class="wrap">
+      <div class="grid head2"><h2 id="proc" class="caps d1">One plan, five stages</h2><p class="words">The same apartment, drawn at each step. You always know what has been decided and what is still open.</p></div>
+      <ol class="stages">{process.map((s, i) => <li><Plan id="walnut" stage={(i + 1) as 1 | 2 | 3 | 4 | 5} decorative /><span class="tag">0{i + 1}</span><h3>{s.name}</h3><p class="small soft">{s.text}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="sec styles on-dark on-char" aria-labelledby="sty">
+    <div class="wrap grid head2"><h2 id="sty" class="caps d1">Not sure of your style?</h2><div class="words"><p>Most people like parts of several. Browse nine directions, mark the ones that feel right and send them with your enquiry.</p><a class="link" href="/styles/">Explore the styles</a></div></div>
+    <ul class="reel" tabindex="0" aria-label="Interior styles, scrolls sideways">{styles.map((s) => <li><a href={`/styles/#${s.id}`}><Photo name={s.photo} alt={alt(s.photo)} ratio="3 / 4" sizes="(max-width: 45rem) 62vw, 22vw" max={1200} still /><h3>{s.name}</h3></a></li>)}</ul>
+  </section>
+
+  <section class="sec" aria-labelledby="faq">
+    <div class="wrap grid faq"><div><h2 id="faq" class="caps d1">Good questions</h2></div><Faq /></div>
+  </section>
+  <Closing />
+</Base>
+
+<style>
+  /* Hero: half drawing, half room. Scrolling finishes the room. */
+  .hero { position: relative; height: calc(100svh - var(--head)); min-height: 39rem; }
+  .art { position: absolute; inset: 0; overflow: clip; } /* clip, not hidden: hidden would become the scroller the animation follows */
+  .art :global(.fill) { position: absolute; inset: 0; }
+  .paper { position: absolute; inset: 0; background: var(--ivory); clip-path: inset(0 49% 0 0); }
+  .paper img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; mask-image: linear-gradient(90deg, transparent 30%, #000 50%); }
+  .say { position: relative; display: flex; flex-direction: column; height: calc(100svh - var(--head)); min-height: 39rem; max-width: 51%; padding-block: clamp(1.5rem, 5vh, 4rem); padding-right: 2rem; }
+  h1 { font-size: clamp(2.6rem, min(6.3vw, 13vh), 8.25rem); line-height: 1; } h1 span { display: block; white-space: nowrap; }
+  .say .lead { max-width: 31ch; margin-top: auto; padding-top: 1.5rem; font-size: clamp(1.05rem, 1.3vw, 1.3rem); }
+  .say .acts { margin-top: 1.6rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .paper { animation: open 2.4s .25s var(--ease) backwards; } @keyframes open { from { clip-path: inset(0 0 0 0); } }
+    @supports (animation-timeline: scroll()) {
+      @media (min-width: 60.01rem) {
+        .hero { display: grid; align-items: start; height: calc(215svh - var(--head)); } .art, .say { grid-area: 1 / 1; } .art { position: sticky; inset: var(--head) auto auto; height: calc(100svh - var(--head)); min-height: 39rem; } .say { justify-self: start; }
+        .paper { animation: open 2.4s .25s var(--ease) backwards, finish linear forwards; animation-timeline: auto, scroll(root); animation-range: normal, 62svh 108svh; } @keyframes finish { from { clip-path: inset(0 49% 0 0); } to { clip-path: inset(0 100% 0 0); } }
+      }
+      @media (max-width: 60rem) { .paper { animation: finish-s linear both; animation-timeline: view(); animation-range: cover 30% cover 68%; } @keyframes finish-s { from { clip-path: inset(0 45% 0 0); } to { clip-path: inset(0 100% 0 0); } } }
+    }
+  }
+  @media (max-width: 60rem) {
+    .hero { height: auto; min-height: 0; display: flex; flex-direction: column-reverse; } .say { height: auto; min-height: 0; max-width: none; padding-block: 1.75rem 2.25rem; padding-right: var(--gut); }
+    .say .lead { margin-top: 1.2rem; padding: 0; max-width: 38ch; } h1 { font-size: clamp(2.1rem, 11.6vw, 5.5rem); } .art { position: relative; inset: auto; aspect-ratio: 1 / 1; } .paper img { mask-image: none; }
+  }
+
+  .words { grid-column: 8 / -1; align-self: end; } .words > * + * { margin-top: 1.1rem; }
+  .head2 { row-gap: 1.5rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); } .head2 h2 { grid-column: 1 / 8; }
+  .folio .head2 { margin-bottom: 0; padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+  .intro { padding-bottom: 0; } .intro .grid { row-gap: 2rem; } .intro h2 { grid-column: 1 / 8; }
+  .noted { margin-top: clamp(3.5rem, 7vw, 7rem); } .pic { position: relative; }
+  .pin { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--walnut); color: var(--ivory); font-size: .875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pic .pin { position: absolute; translate: -50% -50%; background: var(--ivory); color: var(--walnut); }
+  .noted ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem var(--gap); padding-block: 1.6rem var(--sec); } .noted li { display: flex; gap: 1rem; } .noted li p { margin-top: .3rem; max-width: 34ch; }
+
+  .pair { margin-top: clamp(2.5rem, 5vw, 4.5rem); } .svc { grid-column: span 6; text-decoration: none; } .svc:first-child { grid-column: 1 / 7; } .svc:last-child { margin-top: clamp(0rem, 9vw, 9rem); }
+  .svc h3 { margin: 1.2rem 0 .5rem; } .svc:hover h3, .rows a:hover h3, .name:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .rows { margin-top: clamp(3rem, 6vw, 6rem); border-bottom: 1px solid var(--rule); }
+  .rows a { display: grid; grid-template-columns: 2fr 6fr 4fr; gap: var(--gap); align-items: center; padding-block: 1.1rem; border-top: 1px solid var(--rule); text-decoration: none; }
+
+  .full { display: block; text-decoration: none; } .strip { display: grid; grid-template-columns: auto auto 1fr auto; gap: .6rem 2rem; align-items: baseline; padding-block: 1.4rem; } .strip p { justify-self: end; } .strip :global(.sw) { align-self: center; }
+  .two { padding-block: clamp(3.5rem, 8vw, 8rem); row-gap: 3rem; } .two .a { grid-column: 1 / 6; } .two .b { grid-column: 6 / -1; margin-top: clamp(0rem, 11vw, 11rem); }
+  .flip .b { grid-column: 1 / 8; grid-row: 1; margin-top: 0; } .flip .a { grid-column: 8 / -1; margin-top: clamp(0rem, 8vw, 8rem); }
+  .cafe { display: grid; grid-template-columns: 1fr 2fr; min-height: min(92svh, 56rem); background: #16130f; text-decoration: none; } .cafe :global(.wall) { grid-column: 2; grid-row: 1; height: 100%; }
+  .cafe .txt { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: clamp(2rem, 5vw, 5rem) clamp(1.5rem, 3vw, 3rem) clamp(2rem, 5vw, 5rem) var(--gut); } .cafe h3 { margin-block: .6rem 1.2rem; } .cafe .link { margin-top: 1.4rem; }
+  .cafe h3 { font-size: clamp(2.5rem, 5vw, 5rem); }
+  .tech { padding-top: clamp(3.5rem, 8vw, 8rem); row-gap: 2rem; } .big { grid-column: 1 / 9; } .det { grid-column: 9 / -1; display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem; } .name { display: block; text-decoration: none; } .name h3 { margin-top: .4rem; }
+  .fin li { display: flex; align-items: center; gap: .9rem; padding-block: .5rem; border-top: 1px solid var(--rule); } .fin i { width: 1.6rem; height: 1.6rem; }
+
+  .think { row-gap: 2.5rem; } .pic2 { grid-column: 1 / 6; } .list { grid-column: 7 / -1; align-self: end; } .list ol { margin-block: clamp(2rem, 4vw, 3.5rem) 1.5rem; }
+  .list li { display: grid; grid-template-columns: 2.5rem 1.2fr 1.3fr; gap: .3rem 1rem; align-items: baseline; padding-block: 1.1rem; border-top: 1px solid var(--rule); }
+  .stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5rem clamp(1rem, 1.6vw, 1.75rem); } .stages .tag { display: block; margin-top: 1.1rem; } .stages h3 { margin-block: .2rem .5rem; }
+  .styles { overflow: hidden; } .reel { display: flex; gap: var(--gap); overflow-x: auto; padding: 0 var(--gut) 1.5rem; scroll-snap-type: x proximity; scroll-padding-inline: var(--gut); scrollbar-color: var(--stone) transparent; scrollbar-width: thin; } .reel:focus-visible { outline-offset: -2px; }
+  .reel li { flex: 0 0 clamp(14rem, 22vw, 24rem); scroll-snap-align: start; } .reel a { text-decoration: none; display: block; } .reel h3 { padding-top: .9rem; }
+  .faq > div:first-child { grid-column: 1 / 7; } .faq > :global(div:last-child) { grid-column: 7 / -1; } .faq { row-gap: 2rem; }
+
+  @media (max-width: 60rem) {
+    .words, .head2 h2, .intro h2, .pic2, .list, .big, .det, .faq > div:first-child, .faq > :global(div:last-child) { grid-column: 1 / -1; }
+    .noted ol { grid-template-columns: 1fr; } .stages { grid-template-columns: repeat(2, 1fr); } .cafe { grid-template-columns: 1fr; } .cafe :global(.wall) { grid-column: 1; aspect-ratio: 4 / 3; height: auto; } .cafe .txt { grid-row: 2; padding-top: 1.6rem; }
+    .strip { grid-template-columns: auto 1fr auto; } .strip p { grid-column: 2 / -1; grid-row: 2; justify-self: start; } .full :global(.ph) { aspect-ratio: 4 / 3 !important; }
+    .rows a { grid-template-columns: 7rem 1fr; gap: .3rem 1.2rem; } .rows :global(.ph) { grid-row: span 2; align-self: start; } .rows h3 { align-self: end; } .rows p { align-self: start; font-size: .95rem; line-height: 1.5; } .pic2 :global(.ph) { aspect-ratio: 1 !important; }
+  }
+  @media (max-width: 45rem) {
+    .svc, .svc:first-child, .two .a, .two .b, .flip .a, .flip .b { grid-column: 1 / -1; margin-top: 0; } .flip .b { grid-row: auto; } .pair { row-gap: 2.5rem; } .list li { grid-template-columns: 2rem 1fr; } .list li p { grid-column: 2; }
+    .noted .pic :global(.ph) { aspect-ratio: 4 / 3 !important; } .reel li { flex-basis: 62vw; }
+  }
+  @media (max-width: 32rem) { .stages { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,23 @@
+---
+import { number, type Project } from '../data/projects';
+import Photo from './Photo.astro';
+import Swatches from './Swatches.astro';
+interface Props { project: Project; sizes: string; ratio?: string; summary?: boolean; eager?: boolean; level?: 'h2' | 'h3' }
+const { project: p, sizes, ratio, summary, eager, level: H = 'h3' } = Astro.props;
+---
+<a class="pl" href={`/portfolio/${p.slug}/`}>
+  <Photo name={p.hero} sizes={sizes} ratio={ratio} focus={p.focus} eager={eager} class="frame" />
+  <div class="cap">
+    <span class="tag no">{number(p)}</span>
+    <div><H>{p.title}</H><p class="small soft">{p.category} concept. {p.setting}.</p>{summary && <p class="sum">{p.summary}</p>}</div>
+    <Swatches colours={p.finishes.map((f) => f.hex)} />
+  </div>
+</a>
+<style>
+  .pl { display: flex; flex-direction: column; height: 100%; text-decoration: none; }
+  .pl :global(.frame) { flex: 1 1 auto; }
+  .cap { display: grid; grid-template-columns: auto 1fr auto; gap: .3rem 1.1rem; padding-top: 1rem; }
+  .no { padding-top: .35rem; } .sum { margin-top: .6rem; max-width: 44ch; }
+  h2, h3 { font-size: var(--d3); line-height: 1.18; } .cap :global(.sw) { padding-top: .25rem; }
+  .pl:hover :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+</style>

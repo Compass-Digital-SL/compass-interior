@@ -1,0 +1,47 @@
+---
+// Links open the full image without JavaScript; with it they open the lightbox.
+import { getImage } from 'astro:assets';
+import type { PhotoName } from '../data/photos';
+import { alt, photo } from '../lib/images';
+import { spans } from '../lib/spans';
+import Photo from './Photo.astro';
+interface Props { names: PhotoName[]; lead?: PhotoName; title: string }
+const { names, lead, title } = Astro.props;
+const all = lead ? [lead, ...names] : names;
+const big = await Promise.all(all.map(async (n) => { const s = photo(n); return { n, src: (await getImage({ src: s, width: Math.min(2000, s.width), quality: 76 })).src, w: s.width, h: s.height }; }));
+const cols = spans(names.map((n) => (photo(n).width > photo(n).height ? 'wide' : 'tall')));
+const off = lead ? 1 : 0;
+---
+<ul class="grid gal">{names.map((n, i) => <li data-span={cols[i]}><a class="ph-a" href={big[i + off].src} data-open={i + off}><Photo name={n} sizes={`(max-width: 45rem) 92vw, ${cols[i] === 12 ? 92 : cols[i] === 7 ? 54 : 46}vw`} max={2000} /><span class="sr">Open full screen</span></a></li>)}</ul>
+<dialog class="lb" aria-label={`${title}, photographs`}>
+  <div class="top"><p class="tag" data-count role="status"></p><button type="button" data-close>Close</button></div>
+  <ul class="strip" tabindex="-1">{big.map((b) => <li><img data-src={b.src} alt={alt(b.n)} width={b.w} height={b.h} /></li>)}</ul>
+  <div class="foot"><p class="small" data-cap></p><div><button type="button" data-step="-1">Previous</button><button type="button" data-step="1">Next</button></div></div>
+</dialog>
+<style>
+  .gal { row-gap: var(--gap); }
+  li[data-span='12'] { grid-column: span 12; } li[data-span='7'] { grid-column: span 7; } li[data-span='6'] { grid-column: span 6; } li[data-span='5'] { grid-column: span 5; }
+  .ph-a { display: block; height: 100%; cursor: zoom-in; } .gal :global(.ph) { height: 100%; }
+  li[data-span='12'] :global(.ph) { aspect-ratio: 16 / 9; } li[data-span='5'] :global(.ph), li[data-span='6'] :global(.ph) { aspect-ratio: 4 / 5; }
+  .lb { position: fixed; inset: 0; width: 100%; height: 100dvh; background: var(--charcoal); color: var(--ivory); --focus: var(--ivory); } .lb[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .top, .foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; min-height: 4rem; padding-inline: var(--gut); } .foot div { display: flex; gap: 1.5rem; } .foot p { max-width: 70ch; }
+  button { min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font-weight: 500; cursor: pointer; } button:hover { text-decoration: underline; text-underline-offset: .3em; }
+  .strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; outline: 0; } .strip li { flex: 0 0 100%; scroll-snap-align: center; display: grid; place-items: center; min-height: 0; padding-inline: clamp(0rem, 3vw, 3rem); } .strip img { width: 100%; height: 100%; object-fit: contain; }
+  @media (max-width: 45rem) { .gal > li { grid-column: 1 / -1; } .gal :global(.ph) { aspect-ratio: auto !important; } .foot { flex-wrap: wrap; padding-block: .8rem; } .foot p { min-height: 2.8rem; } .foot div { width: 100%; justify-content: space-between; } }
+</style>
+<script>
+  const lb = document.querySelector<HTMLDialogElement>('.lb');
+  if (lb) {
+    const strip = lb.querySelector<HTMLElement>('.strip')!, imgs = [...strip.querySelectorAll('img')], n = imgs.length; let at = 0, from: HTMLElement | null = null;
+    const load = (i: number) => { const im = imgs[(i + n) % n]; if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } };
+    const label = () => { lb.querySelector('[data-count]')!.textContent = `${at + 1} of ${n}`; lb.querySelector('[data-cap]')!.textContent = imgs[at].alt; [at - 1, at, at + 1].forEach(load); };
+    const go = (i: number, smooth = true) => { at = (i + n) % n; label(); strip.scrollTo({ left: at * strip.clientWidth, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' }); };
+    document.querySelectorAll<HTMLElement>('[data-open]').forEach((a) => a.addEventListener('click', (e) => { if ((e as MouseEvent).metaKey || (e as MouseEvent).ctrlKey) return; e.preventDefault(); from = a; lb.showModal(); go(Number(a.dataset.open), false); }));
+    lb.querySelectorAll<HTMLElement>('[data-step]').forEach((b) => b.addEventListener('click', () => go(at + Number(b.dataset.step))));
+    lb.querySelector('[data-close]')!.addEventListener('click', () => lb.close());
+    lb.addEventListener('close', () => from?.focus());
+    lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); } });
+    strip.addEventListener('scrollend', () => { const i = Math.round(strip.scrollLeft / strip.clientWidth); if (i !== at) { at = i; label(); } });
+    addEventListener('resize', () => { if (lb.open) go(at, false); });
+  }
+</script>

@@ -1,0 +1,53 @@
+---
+import { plans, type Fill, type Item, type PlanId } from '../data/plans';
+// stage: how far the drawing has got. 1 room, 2 zones, 3 furniture, 4 materials, 5 finished with notes
+interface Props { id: PlanId; stage?: 1 | 2 | 3 | 4 | 5; notes?: boolean; decorative?: boolean }
+const { id, stage = 5, notes = true, decorative } = Astro.props;
+const p: import('../data/plans').Plan = plans[id], m = 46;
+const fills: Record<Fill, string> = { oak: '#d9c3a3', walnut: '#a98a72', sage: '#b9bdab', stone: '#d8d1c4', dark: '#6d6259', green: '#a3ab8d', rug: '#ece5d8', none: '#f8f6f0' };
+const fill = (f: Fill = 'none') => (stage >= 4 ? fills[f] : '#f8f6f0');
+const side = (i: { x: number; y: number; w: number; h: number; d: string }, t: number) => i.d === 'n' ? [i.x, i.y, i.w, t] : i.d === 's' ? [i.x, i.y + i.h - t, i.w, t] : i.d === 'w' ? [i.x, i.y, t, i.h] : [i.x + i.w - t, i.y, t, i.h];
+const rect = ([x, y, w, h]: number[], f: string, r = 0, c = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${c}/>`;
+const draw = (i: Item): string => {
+  const f = fill('f' in i ? i.f : undefined);
+  switch (i.t) {
+    case 'rect': return rect([i.x, i.y, i.w, i.h], f, i.r);
+    case 'rug': return stage >= 3 ? rect([i.x, i.y, i.w, i.h], stage >= 4 ? fills.rug : 'none', 0, 'class="thin"') : '';
+    case 'cab': return rect([i.x, i.y, i.w, i.h], f) + `<path class="thin" d="M${i.x} ${i.y}l${i.w} ${i.h}M${i.x + i.w} ${i.y}l${-i.w} ${i.h}"/>`;
+    case 'glass': return rect([i.x, i.y, i.w, i.h], '#f8f6f0') + (i.w > i.h ? `<path class="thin" d="M${i.x} ${i.y + i.h / 2}h${i.w}"/>` : `<path class="thin" d="M${i.x + i.w / 2} ${i.y}v${i.h}"/>`);
+    case 'stair': { const n = Math.round(i.h / 28); return rect([i.x, i.y, i.w, i.h], f) + `<path class="thin" d="${Array.from({ length: n - 1 }, (_, k) => `M${i.x} ${i.y + ((k + 1) * i.h) / n}h${i.w}`).join('')}"/><path d="M${i.x + i.w / 2} ${i.y + i.h - 14}V${i.y + 24}m-14 18 14-18 14 18" fill="none"/>`; }
+    case 'screen': { const v = i.h > i.w, n = Math.max(2, Math.round((v ? i.h : i.w) / 38)); return rect([i.x, i.y, i.w, i.h], f) + `<path class="thin" d="${Array.from({ length: n - 1 }, (_, k) => v ? `M${i.x} ${i.y + ((k + 1) * i.h) / n}h${i.w}` : `M${i.x + ((k + 1) * i.w) / n} ${i.y}v${i.h}`).join('')}"/>`; }
+    case 'sofa': return rect([i.x, i.y, i.w, i.h], f, 8) + rect(side(i, Math.min(i.w, i.h) * .28), f, 6);
+    case 'bed': return rect([i.x, i.y, i.w, i.h], f, 6) + rect(side(i, 12), f) + rect([i.x + 14, i.y + 24, i.w / 2 - 22, 44], '#f8f6f0', 8) + rect([i.x + i.w / 2 + 8, i.y + 24, i.w / 2 - 22, 44], '#f8f6f0', 8) + `<path class="thin" d="M${i.x} ${i.y + 92}h${i.w}"/>`;
+    case 'circle': return `<circle cx="${i.x}" cy="${i.y}" r="${i.r}" fill="${f}"/>`;
+    case 'plant': return `<circle class="thin" cx="${i.x}" cy="${i.y}" r="${i.r}" fill="${f}"/><path class="thin" d="${Array.from({ length: 9 }, (_, k) => { const a = (k * Math.PI * 2) / 9; return `M${i.x} ${i.y}L${(i.x + Math.cos(a) * i.r * .86).toFixed(1)} ${(i.y + Math.sin(a) * i.r * .86).toFixed(1)}`; }).join('')}"/>`;
+    case 'chair': { const s = i.s ?? 50, b = { x: i.x, y: i.y, w: s, h: s, d: i.d }; return rect([i.x, i.y, s, s], f, s * .18) + rect(side(b, s * .2), f, 3); }
+  }
+};
+const doorParts = p.doors.map(({ x, y, along: [ax, ay], swing: [sx, sy] }) => ({ gap: `M${x} ${y}l${ax} ${ay}`, leaf: `M${x} ${y}l${sx} ${sy}`, arc: `M${x + sx} ${y + sy}A${Math.hypot(ax, ay)} ${Math.hypot(ax, ay)} 0 0 ${sx * ay - sy * ax > 0 ? 1 : 0} ${x + ax} ${y + ay}` }));
+---
+<svg class="plan" viewBox={`${-m} ${-m} ${p.w + m * 2} ${p.h + m * 2}`} role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : `${p.label}. Illustrative, not to a real site.`} aria-hidden={decorative ? 'true' : undefined} focusable="false">
+  {stage === 5 && decorative && <rect x="0" y="0" width={p.w} height={p.h} fill="#e8dcc8" />}
+  {stage >= 3 && <g class="ink" set:html={p.items.map(draw).join('')} />}
+  <path class="wall" d={p.walls.map(([a, b, c, d]) => `M${a} ${b}L${c} ${d}`).join('')} />
+  {p.windows.map(([a, b, c, d]) => <g><path class="gap" d={`M${a} ${b}L${c} ${d}`} /><path class="win" d={a === c ? `M${a - 8} ${b}V${d}M${a + 8} ${b}V${d}M${a} ${b}V${d}` : `M${a} ${b - 8}H${c}M${a} ${b + 8}H${c}M${a} ${b}H${c}`} /></g>)}
+  {doorParts.map((d) => <g><path class="gap" d={d.gap} /><path class="arc" d={d.arc} /><path class="leaf" d={d.leaf} /></g>)}
+  {stage === 2 && p.zones?.map((z) => <g><ellipse class="zone" cx={z.x} cy={z.y} rx={z.rx} ry={z.ry} /><text class="zt" x={z.x} y={z.y}>{z.name}</text></g>)}
+  {(stage < 4 || (notes && !decorative && stage === 5)) && <path class="route" d={p.route} />}
+  {stage === 3 && <path class="dim" d={`M0 ${p.h + 32}H${p.w}M0 ${p.h + 22}v20M${p.w} ${p.h + 22}v20M${-32} 0V${p.h}M${-42} 0h20M${-42} ${p.h}h20`} />}
+  {notes && !decorative && stage === 5 && p.notes.map(([x, y], i) => <g><circle class="dot" cx={x} cy={y} r="25" /><text class="n" x={x} y={y}>{i + 1}</text></g>)}
+</svg>
+<style>
+  .plan { width: 100%; height: auto; }
+  .ink { stroke: var(--walnut); stroke-width: 2.2; }
+  .ink :global(.thin) { stroke-width: 1.1; }
+  .wall { stroke: var(--walnut); stroke-width: 18; stroke-linecap: square; fill: none; }
+  .gap { stroke: var(--bg); stroke-width: 22; fill: none; }
+  .win, .arc, .dim { stroke: var(--walnut); stroke-width: 1.8; fill: none; }
+  .leaf { stroke: var(--walnut); stroke-width: 7; }
+  .route { fill: none; stroke: #7a5a3a; stroke-width: 4; stroke-dasharray: 2 12; stroke-linecap: round; }
+  .zone { fill: #8c927e40; stroke: var(--sage); stroke-width: 3; stroke-dasharray: 12 8; }
+  .dot { fill: var(--walnut); }
+  text { font-family: var(--sans); text-anchor: middle; dominant-baseline: central; }
+  .n { fill: var(--ivory); font-size: 28px; font-weight: 600; } .zt { font-size: 44px; fill: var(--walnut); }
+</style>

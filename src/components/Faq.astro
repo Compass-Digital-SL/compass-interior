@@ -1,0 +1,5 @@
+---
+import { faqs } from '../data/faqs';
+interface Props { count?: number }
+---
+<div>{faqs.slice(0, Astro.props.count).map(([q, a]) => <details name="faq"><summary>{q}</summary><p class="soft">{a}</p></details>)}</div>

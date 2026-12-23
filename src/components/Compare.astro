@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import type { PhotoName } from '../data/photos';
+import { alt, drawing, photo, widthsFor } from '../lib/images';
+interface Props { rooms: { name: PhotoName; title: string; text: string; href: string }[] }
+const { rooms } = Astro.props;
+---
+<div class="cmp">
+  <fieldset class="pick"><legend class="sr">Choose a room to compare</legend>
+    {rooms.map((r, i) => <label><input type="radio" name="room" value={r.name} checked={i === 0} /><span>{r.title}</span></label>)}
+  </fieldset>
+  {rooms.map((r) => { const src = photo(r.name), d = drawing(r.name); return (
+    <figure class="room" data-room={r.name}>
+      <div class="view">
+        <Image src={src} alt={alt(r.name)} widths={widthsFor(src)} sizes="92vw" quality={72} loading="lazy" />
+        <Image class="draw" src={d} alt="" widths={widthsFor(d)} sizes="92vw" quality={70} loading="lazy" />
+        <span class="tag l" aria-hidden="true">Form</span><span class="tag r" aria-hidden="true">Finish</span>
+        <input type="range" min="0" max="100" value="50" aria-label={`${r.title}: how much of the room is shown as a drawing`} aria-valuetext="50% drawing, 50% finished room" />
+        <span class="bar" aria-hidden="true"><i /></span>
+      </div>
+      <figcaption><p>{r.text}</p><a class="link" href={r.href}>See the concept</a></figcaption>
+    </figure>); })}
+</div>
+<style>
+  .pick { display: flex; flex-wrap: wrap; gap: 0 2rem; border: 0; padding: 0; margin-bottom: 1.2rem; }
+  .pick label { position: relative; cursor: pointer; }
+  .pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .pick span { display: block; padding-block: .7rem; font-weight: 500; color: var(--ink-2); background: linear-gradient(currentColor, currentColor) 0 calc(100% - .45rem) / 0 1px no-repeat; transition: background-size .5s var(--ease); }
+  .pick input:checked + span { color: var(--ink); background-size: 100% 1px; }
+  .pick input:focus-visible + span { outline: 2px solid var(--walnut); outline-offset: 2px; }
+  .view { --p: 50; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--stone); touch-action: pan-y; }
+  .view :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .view :global(.draw) { clip-path: inset(0 calc(100% - var(--p) * 1%) 0 0); }
+  .bar { position: absolute; inset-block: 0; left: calc(var(--p) * 1%); width: 1px; background: var(--walnut); pointer-events: none; }
+  .bar i { position: absolute; top: 50%; left: 50%; width: 3.25rem; height: 3.25rem; translate: -50% -50%; background: var(--walnut); }
+  .bar i::before, .bar i::after { content: ''; position: absolute; top: 50%; width: .6rem; height: .6rem; border: solid var(--ivory); border-width: 0 0 1.5px 1.5px; translate: 0 -50%; }
+  .bar i::before { left: .8rem; rotate: 45deg; } .bar i::after { right: .8rem; rotate: 225deg; }
+  .view input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .view:has(input:focus-visible) { outline: 2px solid var(--walnut); outline-offset: 4px; }
+  .tag { position: absolute; bottom: 0; padding: .5rem .9rem; background: var(--ivory); color: var(--walnut); pointer-events: none; } .l { left: 0; } .r { right: 0; }
+  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .3rem 2rem; }
+  @media (max-width: 45rem) { .view { aspect-ratio: 4 / 5; } }
+  @media (scripting: none) { .view input, .bar i { display: none; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.cmp').forEach((c) => {
+    const rooms = [...c.querySelectorAll<HTMLElement>('.room')];
+    const show = (name: string) => rooms.forEach((r) => { r.hidden = r.dataset.room !== name; });
+    c.querySelectorAll<HTMLInputElement>('.pick input').forEach((i) => { i.addEventListener('change', () => show(i.value)); if (i.checked) show(i.value); });
+    rooms.forEach((r) => {
+      const input = r.querySelector<HTMLInputElement>('input[type=range]')!, view = r.querySelector<HTMLElement>('.view')!;
+      const set = () => { view.style.setProperty('--p', input.value); input.setAttribute('aria-valuetext', `${input.value}% drawing, ${100 - Number(input.value)}% finished room`); };
+      input.addEventListener('input', set); set();
+    });
+  });
+</script>

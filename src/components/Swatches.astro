@@ -1,0 +1,4 @@
+---
+interface Props { colours: string[] }
+---
+<span class="sw" aria-hidden="true">{Astro.props.colours.map((c) => <i style={`background:${c}`} />)}</span>

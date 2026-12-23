@@ -1,0 +1,10 @@
+---
+import Base from './Base.astro';
+import PageHead from '../components/PageHead.astro';
+interface Props { title: string; description: string; path: string }
+const { title, description, path } = Astro.props;
+---
+<Base title={title} description={description} crumbs={[[title, path]]}><PageHead title={title} lead="Draft for a showcase site. A real business should have this reviewed before launch." /><div class="wrap legal"><slot /></div></Base>
+<style is:global>
+  .legal { padding-bottom: var(--sec); } .legal > * { max-width: 44rem; } .legal h2 { font-size: var(--d3); margin-block: 2.4rem .7rem; } .legal p + p { margin-top: 1rem; }
+</style>

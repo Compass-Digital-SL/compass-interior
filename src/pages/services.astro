@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import PageHead from '../components/PageHead.astro';
+import Closing from '../components/Closing.astro';
+import { services, unconfirmed } from '../data/services';
+import { bySlug } from '../data/projects';
+const crops = ['4 / 5', '4 / 5', '1 / 1', '1 / 1', '4 / 5'];
+---
+<Base title="Interior design services" description="Residential and commercial interiors, space planning, material selection and renovation design. See what each service includes and who it suits." share="togo" crumbs={[['Services', '/services/']]}>
+  <PageHead title="Services" lead="Take one stage or the whole journey. Each service below says what is included and who it suits.">
+    <ul class="jump">{services.map((s) => <li><a class="link" href={`#${s.slug}`}>{s.name}</a></li>)}</ul>
+  </PageHead>
+  {services.map((s, i) => { const p = bySlug(s.project); return (
+    <section class:list={['wrap svc', { alt: i % 2 }]} id={s.slug} aria-labelledby={`h-${s.slug}`}>
+      <div class="grid">
+        <div class="pic"><Photo name={s.photo} ratio={crops[i]} sizes="(max-width: 60rem) 92vw, 46vw" eager={i === 0} focus={s.slug === 'residential' ? '52% 50%' : s.slug === 'commercial' ? '30% 50%' : undefined} /></div>
+        <div class="txt">
+          <h2 id={`h-${s.slug}`} class="d1">{s.name}</h2>
+          <p class="lead">{s.text}</p>
+          <div class="cols">
+            <div><h3>What is included</h3><ul>{s.includes.map((x) => <li>{x}</li>)}</ul></div>
+            <div><h3>Who it suits</h3><p class="soft">{s.suits}</p><p class="see"><a class="link" href={`/portfolio/${p.slug}/`}>See it in {p.title}</a></p></div>
+          </div>
+          <a class="btn" href={`/contact/?service=${s.slug}#enquiry`}>Ask about {s.name.toLowerCase()}</a>
+        </div>
+      </div>
+    </section>); })}
+  <section class="wrap sec on-stone" aria-labelledby="ask">
+    <div class="grid"><h2 id="ask" class="caps d1 half">Ask us first</h2><div class="half2"><p class="lead">Some things people often need are not confirmed as part of our service:</p><ul class="un">{unconfirmed.map((u) => <li class="d2">{u}</li>)}</ul><p class="soft">If your project depends on one of these, mention it in your enquiry. You will get a clear answer before anything is agreed.</p></div></div>
+  </section>
+  <Closing />
+</Base>
+<style>
+  .jump { margin-top: 1.5rem; }
+  .svc { padding-block: clamp(2.5rem, 6vw, 6rem); } .svc:first-of-type { padding-top: 0; } .grid { row-gap: 2rem; }
+  .pic { grid-column: 1 / 7; } .txt { grid-column: 7 / -1; align-self: end; } .alt .pic { grid-column: 7 / -1; grid-row: 1; } .alt .txt { grid-column: 1 / 7; grid-row: 1; padding-right: 2vw; }
+  .svc h2 { font-size: clamp(2.2rem, 4.6vw, 4.6rem); } .lead { margin-top: 1.4rem; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem var(--gap); margin-block: 2.2rem; } h3 { padding-bottom: .7rem; } .cols li { padding-block: .45rem; border-top: 1px solid var(--rule); } .see { margin-top: .8rem; }
+  .half { grid-column: 1 / 7; } .half2 { grid-column: 7 / -1; } .half2 .lead { margin-top: 0; } .un { margin-block: 1.5rem; } .un li { font-family: var(--serif); padding-block: .3rem; line-height: 1.15; }
+  @media (max-width: 60rem) { .pic, .txt, .alt .pic, .alt .txt, .half, .half2 { grid-column: 1 / -1; grid-row: auto; padding-right: 0; } .pic :global(.ph) { aspect-ratio: 4 / 3 !important; } }
+  @media (max-width: 32rem) { .cols { grid-template-columns: 1fr; } }
+</style>

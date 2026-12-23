@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import PageHead from '../components/PageHead.astro';
+import Closing from '../components/Closing.astro';
+import { team, testimonials } from '../data/people';
+---
+<Base title="About the studio" description="How Compass Interior thinks about interior design: start with the people who use the room, then plan, light and finish it with care." share="living-lattice" crumbs={[['About', '/about/']]}>
+  <PageHead title="A studio that starts with people" lead="Compass Interior designs homes and workplaces in Sri Lanka, with equal care for how a room looks and how it lives." />
+  <Photo name="lounge-column" eager ratio="16 / 8" sizes="100vw" />
+  <section class="sec wrap grid" aria-labelledby="believe">
+    <h2 id="believe" class="caps d1">What we believe</h2>
+    <div class="txt">
+      <p class="lead">A room is not finished when it photographs well. It is finished when nobody has to think about it: the light is where you need it, the drawer opens clear of the door, and the chair by the window is always taken.</p>
+      <p>So we begin with questions about ordinary days. Who cooks? Who works late? Where does everybody end up when it rains? The answers shape the layout, and the layout shapes everything after it.</p>
+      <p>Climate is part of the brief here too. Strong sun, humidity and sea air change which timbers, fabrics and metals make sense. We would rather raise that at the drawing stage than after the first monsoon.</p>
+    </div>
+  </section>
+  <section class="wrap grid duo" aria-label="Rooms that show the approach">
+    <div class="l"><Photo name="console" ratio="4 / 3" sizes="(max-width: 45rem) 92vw, 54vw" /></div>
+    <div class="r"><Photo name="palms-chair" ratio="3 / 4" sizes="(max-width: 45rem) 92vw, 38vw" /></div>
+  </section>
+  <section class="sec wrap" aria-labelledby="team">
+    <div class="grid"><h2 id="team" class="caps d1">The design team</h2><p class="txt">The people behind the studio will be introduced here. Until their details are confirmed, these are the roles, without invented names or faces.</p></div>
+    <ul class="team">{team.map((t) => <li><h3 class="d2">{t.name ?? t.role}</h3><p>{t.name ? t.role : t.focus}</p><p class="small soft">{t.name ? t.bio : 'Name and profile to be added'}</p>{t.qualifications && <p class="small soft">{t.qualifications}</p>}</li>)}</ul>
+  </section>
+  {testimonials.length > 0 && (
+    <section class="sec wrap on-stone" aria-labelledby="words"><h2 id="words" class="caps d1">Client words</h2><ul class="team">{testimonials.map((t) => <li><blockquote class="lead">{t.quote}</blockquote><p class="small soft">{[t.name, t.project].filter(Boolean).join(', ')}</p></li>)}</ul></section>
+  )}
+  <Closing photo="living-lattice" />
+</Base>
+<style>
+  h2 { grid-column: 1 / 7; } .txt { grid-column: 7 / -1; } .txt > * + * { margin-top: 1.2rem; } .grid { row-gap: 1.8rem; }
+  .l { grid-column: 1 / 8; align-self: end; } .r { grid-column: 8 / -1; }
+  .team { margin-top: clamp(2.5rem, 5vw, 4.5rem); border-bottom: 1px solid var(--rule); } .team li { display: grid; grid-template-columns: 5fr 4fr 3fr; gap: .3rem var(--gap); align-items: baseline; padding-block: 1.5rem; border-top: 1px solid var(--rule); }
+  @media (max-width: 60rem) { h2, .txt { grid-column: 1 / -1; } .team li { grid-template-columns: 1fr; } }
+  @media (max-width: 45rem) { .l, .r { grid-column: 1 / -1; } }
+</style>
